@@ -1,0 +1,9 @@
+COTIZA KAIBIL - versión sellada el 09-12-2026
+Huellas SHA-256 de los archivos para GitHub. Si una huella no coincide, el archivo fue modificado.
+Para verificar: en Windows  certutil -hashfile index.html SHA256   |  en Mac/Linux  shasum -a 256 index.html
+
+cf072688c000055cc24187a8c20edc3f41d8cea16128bfd4d0d56508e0f36ce5  index.html
+09bb9b6b234bb141fdcbe9b24508d4784ff0e325f55a1b784fb44cf4c3ded7bd  manifest.json
+e6eb765cb0ef36ac636c326183da6ec549469918a04c4321a12077e7df87d952  sw.js
+f5dea1fb68909c138cec1c270211d6f5a73c56ac4872be835fcb7549c3fbb25a  icon-192.png
+dedbc9f902bfafc10b872ec12ac3cc832d83dc65aa8b7b28890fbeaab0912107  icon-512.png
