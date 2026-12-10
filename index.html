@@ -4,39 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#007054">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Cotiza Kaibil</title>
 <style>
-:root{--bg:#f1f7f3;--card:#fff;--tx:#16241b;--mut:#5d7366;--ac:#1f7a4a;--bd:#d8e7dd;--hi:#e4f3e9;--er:#c0392b;--h1:#14532d;--h2:#2e8b57;
+:root{color-scheme:light;--bg:#fcfcfc;--card:#f0f4f8;--in:#fff;--tx:#263445;--mut:#566679;--ac:#007054;--bd:#d3dce6;--hi:#e0f0ea;--er:#b3261e;--go:#e8a418;--te:#009cb0;--dk:#002418;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1511;--card:#14211a;--tx:#e6f1ea;--mut:#93ab9b;--ac:#5fcf8f;--bd:#24382c;--hi:#1b3226;--er:#ff8a7a;--h1:#0f3a24;--h2:#1f6b43}}
-:root[data-theme="dark"]{--bg:#0c1511;--card:#14211a;--tx:#e6f1ea;--mut:#93ab9b;--ac:#5fcf8f;--bd:#24382c;--hi:#1b3226;--er:#ff8a7a;--h1:#0f3a24;--h2:#1f6b43}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.hd{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;padding:18px 16px}
+.hd{background:#007054;color:#fff;padding:22px 16px 16px;box-shadow:inset 0 6px 0 var(--dk);border-bottom:4px solid var(--go)}
 .hd>div{max-width:600px;margin:0 auto}
-.brand{font-size:12px;letter-spacing:.14em;opacity:.85}
+.brand{font-size:12px;letter-spacing:.14em;color:#e6f4ee}
 h1{font-size:26px;margin:2px 0 0}
 main{max-width:600px;margin:0 auto;padding:14px}
 h2{font-size:15px;margin:0 0 6px;color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
 .lb{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-input,select{width:100%;padding:11px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
-input:focus,select:focus{outline:2px solid var(--ac)}
-select:disabled{opacity:.55}
-.out{padding:11px;border-radius:10px;background:var(--hi);font-weight:600;min-height:46px}
+.two>*{min-width:0}
+input,select{width:100%;padding:11px;font-size:17px;border:1px solid #bcc8d6;border-radius:10px;background:var(--in);color:var(--tx)}
+input:focus,select:focus{outline:2px solid var(--te);border-color:var(--te)}
+input::placeholder{color:#7a8798}
+select:disabled{opacity:.55;background:#e8edf3}
+.out{padding:11px;border-radius:10px;background:var(--hi);color:#0b3b2c;font-weight:600;min-height:46px}
 .tag{font-size:12px;color:var(--mut);margin-top:6px}
-button{margin-top:8px;padding:7px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:13px;cursor:pointer}
-.res{border-color:var(--ac)}
+button{margin-top:8px;padding:8px 14px;border-radius:10px;border:0;background:var(--go);color:var(--dk);font-size:13px;font-weight:600;cursor:pointer}
+.res{border:2px solid var(--ac);background:var(--in)}
 .rw{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}
 .rw:last-child{border-bottom:0}
 .rw b{font-weight:600}.rw span{text-align:right}
 .rw small{display:block;color:var(--mut);font-size:12px;font-weight:400}
-.rw.hl{background:var(--hi);border-radius:10px;padding:12px 8px;font-weight:700}
+.rw.hl{background:var(--ac);color:#fff;border-radius:10px;padding:12px 8px;font-weight:700}
 .rh{color:var(--mut);font-size:12px}
 .warn{color:var(--er);font-size:13px;font-weight:600;margin-top:8px}
 .foot{font-size:12px;color:var(--mut);padding:2px 4px 18px}
