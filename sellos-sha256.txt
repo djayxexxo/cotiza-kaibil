@@ -1,9 +1,9 @@
-Cotiza Kaibil - versión sellada el 19-12-2026 (conversión UF a pesos corregida, forma de pago 12 cuotas precio contado)
+Cotiza Kaibil - versión sellada el 19-12-2026 (jardín de flores / jardín cinerario aclarados)
 Huellas SHA-256 de los archivos para GitHub. Si una huella no coincide, el archivo fue modificado.
 Para verificar: en Windows  certutil -hashfile index.html SHA256   |  en Mac/Linux  shasum -a 256 index.html
 
-f2c3c249f3fad46248bf829a67cdcc48b0726bad95e35fd28f4119c0c4021255  index.html
+8c5cb3c17097d8300d06342cbd0ab5f4591ddc5d45c630f4b183e452b0ff48f3  index.html
 2ac7d855bf148c28da4bda2c0e839e5a940860590433b4876845e9247f1eae25  manifest.json
-fce04ac7329818cb46f23023ca19c55408d0bb2bdd06511664137fa6360c9cf9  sw.js
+bcbcab672b8605989abb7bf1326ccfae3285f87653ad7bb9e98eb41d210fc003  sw.js
 ba2e4664adf7fc83603a2512147b520e80e492df2cf942dc3b70043a080e7821  icon-192.png
 248f1e9d1a747d76b88e261d53c1bafc7db8bc19d393964b1d62754d867a2c53  icon-512.png
