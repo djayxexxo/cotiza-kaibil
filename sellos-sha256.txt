@@ -1,9 +1,9 @@
-Cotiza Kaibil - versión sellada el 09-12-2026 (tema claro con colores de marca)
+Cotiza Kaibil - versión sellada el 19-12-2026 (conversión UF a pesos corregida, forma de pago 12 cuotas precio contado)
 Huellas SHA-256 de los archivos para GitHub. Si una huella no coincide, el archivo fue modificado.
 Para verificar: en Windows  certutil -hashfile index.html SHA256   |  en Mac/Linux  shasum -a 256 index.html
 
-5d73203fdda09575cf28a59831eb91f27af64c8b1b78b497f6339c4f55d779b6  index.html
+f2c3c249f3fad46248bf829a67cdcc48b0726bad95e35fd28f4119c0c4021255  index.html
 2ac7d855bf148c28da4bda2c0e839e5a940860590433b4876845e9247f1eae25  manifest.json
-f0ccf749edd7ed3bf9c21dc5419e9179ec44120223b6ee84072bd9d82444b2a3  sw.js
+fce04ac7329818cb46f23023ca19c55408d0bb2bdd06511664137fa6360c9cf9  sw.js
 ba2e4664adf7fc83603a2512147b520e80e492df2cf942dc3b70043a080e7821  icon-192.png
 248f1e9d1a747d76b88e261d53c1bafc7db8bc19d393964b1d62754d867a2c53  icon-512.png

@@ -70,12 +70,14 @@ button{margin-top:8px;padding:8px 14px;border-radius:10px;border:0;background:va
 
 <section class="card">
   <h2>Financiamiento</h2>
-  <span class="lb" style="margin-top:0">Pie (UF o pesos)</span>
+  <span class="lb" style="margin-top:0">Forma de pago</span>
+  <select id="fp"><option value="cr">Crédito con factor (hasta 120 cuotas)</option><option value="ct">12 cuotas precio contado</option></select>
+  <span class="lb">Pie (UF o pesos)</span>
   <div class="two"><input id="pie_u" inputmode="decimal" placeholder="UF"><input id="pie_c" inputmode="decimal" placeholder="$ CLP"></div>
   <div class="warn" id="pw" hidden></div>
   <div class="two">
     <div><span class="lb">Descuento (%)</span><input id="dsc" inputmode="decimal" placeholder="0"></div>
-    <div><span class="lb">Cuotas (máx. 120)</span><input id="nc" inputmode="numeric" value="120"></div>
+    <div><span class="lb" id="nl">Cuotas (máx. 120)</span><input id="nc" inputmode="numeric" value="120"></div>
   </div>
 </section>
 
@@ -88,7 +90,7 @@ button{margin-top:8px;padding:8px 14px;border-radius:10px;border:0;background:va
   <div class="rw"><b>Pie</b><span id="r_pi_u">—</span><span id="r_pi_c">—</span></div>
   <div class="warn" id="pw2" hidden></div>
   <div class="rw"><b>Saldo a financiar</b><span id="r_sa_u">—</span><span id="r_sa_c">—</span></div>
-  <div class="rw"><b>Tasa de interés anual</b><span style="grid-column:2/4">5,40%</span></div>
+  <div class="rw"><b>Tasa de interés anual</b><span id="r_ta" style="grid-column:2/4">5,40%</span></div>
   <div class="rw"><b>Valor cuota mantención<small id="r_mt_n"></small></b><span id="r_mt_u">—</span><span id="r_mt_c">—</span></div>
   <div class="rw hl"><b id="r_vc_l">Valor cuota</b><span id="r_vc_u">—</span><span id="r_vc_c">—</span></div>
 </section>
@@ -435,27 +437,34 @@ async function liveUF(s){
 /* pie en UF y pesos */
 function syncPie(){const v=pn($('pie_u').value);$('pie_c').value=isNaN(v)?'':fm(Math.round(v*uf()),0)}
 
-function put(id,v,u){$('r_'+id+'_u').textContent=isNaN(v)?'—':U(v);$('r_'+id+'_c').textContent=isNaN(v)?'—':C(v*u)}
+function put(id,v,u){if(isNaN(v)){$('r_'+id+'_u').textContent='—';$('r_'+id+'_c').textContent='—';return}const r=Math.round(v*100)/100;$('r_'+id+'_u').textContent=U(r);$('r_'+id+'_c').textContent=C(r*u)}
 function calc(){
   const u=uf(),r=row(),mi=$('md').value==='VT'?1:0;
   const lista=r?r.x.p[mi]:NaN,ma=r?(r.x.ma||0):NaN;
   $('pl_u').textContent=isNaN(lista)?'—':U(lista);$('pl_c').textContent=isNaN(lista)?'—':C(lista*u);
   let d=pn($('dsc').value);d=isNaN(d)?0:Math.min(100,Math.max(0,d));
-  const desc=lista*d/100,ct=lista-desc;
+  const desc=Math.round(lista*d)/100,ct=lista-desc;
   let pie=pn($('pie_u').value);pie=isNaN(pie)?0:pie;
   const bad=!isNaN(ct)&&pie>ct+1e-9,sa=(isNaN(ct)||bad)?NaN:ct-pie;
   const wm=bad?'⚠ El pie ('+U(pie)+') es mayor que el precio contrato ('+U(ct)+'). Revisa el valor digitado.':'';
   ['pw','pw2'].forEach(i=>{$(i).hidden=!bad;$(i).textContent=wm});
-  const n=Math.round(pn($('nc').value)),ok=n>=1&&n<=120,f=ok?FT[n-1]:NaN;
+  const ct12=$('fp').value==='ct',n=ct12?12:Math.round(pn($('nc').value)),ok=n>=1&&n<=120,f=ok&&!ct12?FT[n-1]:NaN;
   put('pl',lista,u);put('ds',desc,u);put('ct',ct,u);put('pi',isNaN(lista)?NaN:pie,u);put('sa',sa,u);
   put('mt',ma,u);
   $('r_mt_n').textContent=isNaN(ma)?'':(ma>0?'Cuota mensual según lista':'Sin mantención');
-  $('r_vc_l').textContent='Valor cuota'+(ok?' ('+n+' cuotas)':'');
-  put('vc',(isNaN(sa)||!ok)?NaN:sa*f,u);
+  $('r_vc_l').textContent='Valor cuota'+(ct12?' (12 cuotas contado)':ok?' ('+n+' cuotas)':'');
+  $('r_ta').textContent=ct12?'0% · sin interés':'5,40%';
+  put('vc',isNaN(sa)?NaN:ct12?sa/12:(ok?sa*f:NaN),u);
 }
 
 $('pk').addEventListener('change',onPk);$('tp').addEventListener('change',onTp);
 $('cp').addEventListener('change',onCp);$('sc').addEventListener('change',onSc);
+let nPrev='120';
+$('fp').addEventListener('change',()=>{
+  const ct=$('fp').value==='ct',nc=$('nc');
+  if(ct){nPrev=nc.value||'120';nc.value='12'}else nc.value=nPrev;
+  nc.disabled=ct;$('nl').textContent=ct?'Cuotas (fijas en 12)':'Cuotas (máx. 120)';calc();
+});
 $('md').addEventListener('change',calc);
 $('dsc').addEventListener('input',calc);$('nc').addEventListener('input',calc);
 $('pie_u').addEventListener('input',()=>{syncPie();calc()});
