@@ -537,7 +537,7 @@ function calc(){
     else $('prod').innerHTML='<span class="er">No hay productos sobre '+U(t)+' en '+pnw+'</span>';
     $('alts').innerHTML=alts.length>1?alts.map((x,i)=>(i===0&&ce.length?H('Descansos de cenizas (prioridad)'):'')+(i===ce.length&&se.length?H('Sepulturas y familia unida (secundarias)'):'')+'<div class="alt'+(prod&&K(x)===K(prod)?' on':'')+'" data-i="'+i+'"><b>'+U(x.pr)+' · '+x.m+'</b> · '+W(x.s)+' · '+x.d+' · Mant. anual '+U(x.ma)+VCF(x)+'</div>').join(''):'';
   }else{$('prod').textContent=same?'Ingresa el valor hoy':'Ingresa el contrato anterior';$('alts').innerHTML=''}
-  CKP=prod?[pnw,W(prod.s),prod.d,prod.m].join(' · '):'';
+  CKP=prod?{pk:pnw,s:W(prod.s),d:prod.d,m:prod.m}:null;
   $('all').disabled=!lastCand.length;
   renderBO(va,vh,pa,fall,prod,pnw,U_,cl,pi,pl);
   const pc=prod?prod.pr:NaN;
@@ -631,6 +631,7 @@ setDate();
 
 /* ---- puente con la app Cotiza Kaibil: la fecha y la UF las manda la barra superior ---- */
 var CKP;
+const CKN={pav1:'Américo Vespucio',pav2:'Santa Clara',pco:'Cordillera',pph:'Padre Hurtado'},ckN=c=>CKN[c]||c||'';
 function ckT(el){return el?el.textContent.replace(/\u200b/g,'').trim():''}
 function ckRows(){
   const R=[],S=[['q_pr'],['q_ds'],['q_ct'],['q_fv'],['q_pi'],['sa'],['tasa',0,'q_ta'],['vc','hl'],['q_mt']];
@@ -657,7 +658,10 @@ function ckSync(){const b=$('ckq');if(b)b.disabled=!ckRows().some(r=>r.hl)}
   });
   $('ckq').addEventListener('click',()=>{
     const rows=ckRows();if(!rows.some(r=>r.hl))return;
-    post({type:'ck-quote',name:'CMV',prod:ckT({textContent:CKP||''}),rows});
+    const m=(()=>{const p=CKP||{},s=ckT({textContent:p.s||''}),fl=ckT($('fl').selectedOptions[0]);
+      return{prod:[ckN(p.pk),s,p.d,p.m].filter(Boolean).join(' · '),title:p.d||'',sub:'Sector '+s+' · Parque '+ckN(p.pk),
+      feat:[['Producto',p.d||''],['Sector',s],['Parque',ckN(p.pk)],['Modalidad',p.m||''],['Tipo de necesidad',fl]]}})();
+    post({type:'ck-quote',name:'CMV',prod:m.prod,title:m.title,sub:m.sub,feat:m.feat,rows});
   });
   ckSync();post({type:'ck-ready'});
 })();

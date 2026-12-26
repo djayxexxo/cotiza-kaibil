@@ -474,6 +474,7 @@ setDate();
 
 /* ---- puente con la app Cotiza Kaibil: la fecha y la UF las manda la barra superior ---- */
 var CKP;
+const CKN={pav1:'Américo Vespucio',pav2:'Santa Clara',pco:'Cordillera',pph:'Padre Hurtado'},ckN=c=>CKN[c]||c||'';
 function ckT(el){return el?el.textContent.replace(/\u200b/g,'').trim():''}
 function ckRows(){
   const R=[],S=[['r_pl'],['r_ds','z'],['r_ct','z'],['r_pi'],['r_sa'],['tasa',0,'r_ta'],['r_mt','z'],['r_vc','hl']];
@@ -500,7 +501,10 @@ function ckSync(){const b=$('ckq');if(b)b.disabled=!ckRows().some(r=>r.hl)}
   });
   $('ckq').addEventListener('click',()=>{
     const rows=ckRows();if(!rows.some(r=>r.hl))return;
-    post({type:'ck-quote',name:'Cotizador',prod:[$('pk').value].concat(['tp','cp','sc'].map(i=>ckT($(i).selectedOptions[0]))).concat([$('md').value]).filter(Boolean).join(' · '),rows});
+    const m=(()=>{const pk=$('pk').value,tp=ckT($('tp').selectedOptions[0]),cp=ckT($('cp').selectedOptions[0]),sc=ckT($('sc').selectedOptions[0]),md=$('md').value;
+      return{prod:[ckN(pk),tp,cp,sc,md].filter(Boolean).join(' · '),title:tp,sub:'Sector '+sc+' · Capacidad '+cp+' · Parque '+ckN(pk),
+      feat:[['Producto',tp],['Capacidad',cp],['Sector',sc],['Parque',ckN(pk)],['Modalidad',md]]}})();
+    post({type:'ck-quote',name:'Cotizador',prod:m.prod,title:m.title,sub:m.sub,feat:m.feat,rows});
   });
   ckSync();post({type:'ck-ready'});
 })();
