@@ -3,479 +3,413 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#007054">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Cotiza Kaibil</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Cotiza Kaibil: app de ventas de Parque del Recuerdo con tres herramientas, UF HOY (valor de la UF y conversión a pesos), COTIZADOR (productos nuevos de los 4 parques) y CMV (calculadora de upgrade entre parques). Menú principal con tres botones, barra de UF compartida arriba, aviso de antigüedad de listas de precios y cotización en PDF para compartir. Colores verde, dorado y turquesa."> 
 <style>
-:root{color-scheme:light;--bg:#fcfcfc;--card:#f0f4f8;--in:#fff;--tx:#263445;--mut:#566679;--ac:#007054;--bd:#d3dce6;--hi:#e0f0ea;--er:#b3261e;--go:#e8a418;--te:#009cb0;--dk:#002418;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+</style>
+<style>
+/* Concepto: menú principal de una sola columna. Franja verde de marca arriba, UF del día como dato de contexto y tres botones grandes apilados. En cada herramienta hay barra inferior con los mismos tres accesos. */
+:root{
+  color-scheme:light;
+  --bg:#fcfcfc;--card:#f0f4f8;--in:#ffffff;--tx:#263445;--mut:#566679;--bd:#d3dce6;
+  --ac:#007054;--dk:#002418;--go:#e8a418;--te:#009cb0;--hi:#e0f0ea;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.hd{background:#007054;color:#fff;padding:22px 16px 16px;box-shadow:inset 0 6px 0 var(--dk);border-bottom:4px solid var(--go)}
-.hd>div{max-width:600px;margin:0 auto}
-.brand{font-size:12px;letter-spacing:.14em;color:#e6f4ee}
-h1{font-size:26px;margin:2px 0 0}
-main{max-width:600px;margin:0 auto;padding:14px}
-h2{font-size:15px;margin:0 0 6px;color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
-.lb{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.two>*{min-width:0}
-input,select{width:100%;padding:11px;font-size:17px;border:1px solid #bcc8d6;border-radius:10px;background:var(--in);color:var(--tx)}
-input:focus,select:focus{outline:2px solid var(--te);border-color:var(--te)}
-input::placeholder{color:#7a8798}
-select:disabled{opacity:.55;background:#e8edf3}
-.out{padding:11px;border-radius:10px;background:var(--hi);color:#0b3b2c;font-weight:600;min-height:46px}
-.tag{font-size:12px;color:var(--mut);margin-top:6px}
-button{margin-top:8px;padding:8px 14px;border-radius:10px;border:0;background:var(--go);color:var(--dk);font-size:13px;font-weight:600;cursor:pointer}
-.res{border:2px solid var(--ac);background:var(--in)}
-.rw{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}
-.rw:last-child{border-bottom:0}
-.rw b{font-weight:600}.rw span{text-align:right}
-.rw small{display:block;color:var(--mut);font-size:12px;font-weight:400}
-.rw.hl{background:var(--ac);color:#fff;border-radius:10px;padding:12px 8px;font-weight:700}
-.rh{color:var(--mut);font-size:12px}
-.warn{color:var(--er);font-size:13px;font-weight:600;margin-top:8px}
-.foot{font-size:12px;color:var(--mut);padding:2px 4px 18px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 var(--f);padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ac);z-index:10}
+.hd{background:var(--ac);color:#fff;box-shadow:inset 0 6px 0 var(--dk);border-bottom:4px solid var(--go);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.in{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hd .in{padding-block:24px 18px}
+.brand{font-size:12px;letter-spacing:.14em;color:#e6f4ee;text-transform:uppercase}
+h1{font-size:28px;line-height:1.1;margin:4px 0 0;letter-spacing:.01em;text-wrap:balance}
+main{padding-block:16px 8px}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.menu{display:grid;gap:12px}
+.btn{--c:var(--ac);display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:14px;min-height:104px;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-bottom:4px solid var(--c);border-radius:16px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{background:#e8eef5;box-shadow:0 6px 16px rgba(0,36,24,.10);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,.tab:focus-visible,.back:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+.ic{width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center}
+.ic svg{width:34px;height:34px}
+.b-uf{--c:var(--te)}.b-cz{--c:var(--ac)}.b-cm{--c:var(--go)}
+.b-cm .ic{color:var(--dk)}
+.btn strong{display:block;font-size:21px;letter-spacing:.03em;color:var(--dk)}
+.btn span.d{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.chev{width:22px;height:22px;color:var(--mut)}
+.foot{font-size:12px;color:var(--mut);margin:18px 0 0;text-align:center}
+.ufbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--in);border-bottom:1px solid var(--bd);box-shadow:0 2px 8px rgba(0,36,24,.06)}
+.ufbar .in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding-block:8px}
+.ufbar label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:2px}
+.dw{position:relative;width:158px}
+.dw svg{position:absolute;right:10px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--ac);pointer-events:none}
+.dw input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ufbar input[type=date]{font:inherit;font-size:15px;min-height:40px;padding:6px 34px 6px 10px;border:1px solid #bcc8d6;border-radius:10px;background:var(--in);color:var(--tx);width:100%}
+.ufv{text-align:right;min-width:0}
+.ufv small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ufv b{font-size:21px;color:var(--dk);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ib{display:flex;align-items:center;gap:6px}
+.mini{margin:0;min-height:40px;min-width:40px;padding:0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ac);font:700 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mini svg{width:20px;height:20px}
+.mini:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+.ufnote{font-size:12px;color:var(--mut);padding:0 0 8px}
+.last{display:inline-block;vertical-align:middle;margin-left:8px;font:700 10px var(--f);letter-spacing:.08em;text-transform:uppercase;background:var(--go);color:var(--dk);border-radius:999px;padding:3px 8px}
+.btn.isl{box-shadow:0 0 0 2px var(--c)}
+.lists{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:16px}
+.lists h2{font-size:15px;margin:0 0 8px;color:var(--ac)}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
+.li:first-of-type{border-top:0}
+.li small{color:var(--mut);display:block;font-size:12px}
+.chip{flex:none;font:700 12px var(--f);border-radius:999px;padding:4px 10px}
+.chip.ok{background:var(--hi);color:#0b5a43}.chip.rv{background:#fcefcf;color:#6b4a00;box-shadow:inset 0 0 0 1px var(--go)}
+.lists p{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(0,36,24,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:600px;max-height:94%;overflow:auto;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sh b{font-size:17px;color:var(--dk)}
+.paper{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:10px 0 12px}
+.paper .ph{background:var(--c);color:var(--ct);padding:12px 14px;border-bottom:3px solid var(--edge);box-shadow:inset 0 4px 0 var(--dk)}
+.paper .ph small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.paper .ph b{font-size:19px}
+.paper .pi{padding:10px 14px;font-size:13px;color:var(--mut);display:grid;gap:2px}
+.paper .pi b{color:var(--tx)}
+.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt th{font:700 11px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--card);text-align:right;padding:6px 14px}
+.pt th:first-child{text-align:left}
+.pt td{padding:7px 14px;border-top:1px solid var(--bd);text-align:right;font-variant-numeric:tabular-nums}
+.pt td:first-child{text-align:left;font-weight:600}
+.pt tr.hl td{background:var(--c);color:var(--ct);font-weight:700;border-top-color:var(--c)}
+.pn{padding:8px 14px;font-size:11px;color:var(--mut);border-top:1px solid var(--bd)}
+.fld{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+.sheet input[type=text]{width:100%;font:inherit;font-size:17px;padding:11px;border:1px solid #bcc8d6;border-radius:10px;background:var(--in);color:var(--tx);margin-bottom:12px}
+.sheet input:focus{outline:2px solid var(--te);border-color:var(--te)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab{margin:0;min-height:48px;padding:0 12px;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font:700 15px var(--f);cursor:pointer;background:var(--in);color:var(--h2);box-shadow:inset 0 0 0 2px var(--c)}
+.ab.pri{grid-column:1/-1;background:var(--c);color:var(--ct);box-shadow:none}
+.ab svg{width:22px;height:22px;flex:none}
+.ab.wide{grid-column:1/-1}
+.ab:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+.qs{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:18px}
+/* temas por sección: cada herramienta conserva su color dentro de la interfaz */
+.t-uf{--c:#009cb0;--ct:#ffffff;--tint:#dff3f6;--h2:#00707f;--edge:var(--go)}
+.t-cz{--c:#007054;--ct:#ffffff;--tint:#e0f0ea;--h2:#007054;--edge:var(--go)}
+.t-cm{--c:#e8a418;--ct:#002418;--tint:#fcefcf;--h2:#002418;--edge:var(--dk)}
+.sec .hd{background:var(--c);color:var(--ct);border-bottom-color:var(--edge)}
+.sec .brand{color:var(--ct);opacity:.85;font-weight:600}
+.sec .back{background:rgba(255,255,255,.2);color:var(--ct)}
+.t-cm .back{background:rgba(0,36,24,.12)}
+.sec .card h2{color:var(--h2)}
+.sec .pill{background:var(--c);color:var(--ct)}
+.sec .f{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.sec .fake{padding:11px;border:1px solid #bcc8d6;border-radius:10px;background:var(--in);color:var(--mut);font-size:17px}
+.sec .res{margin-top:12px;border:2px solid var(--c);background:var(--in);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec .res b{font-size:13px}.sec .res span{font-size:20px;font-weight:700;color:var(--dk);font-variant-numeric:tabular-nums}
+.sec .res.hl{background:var(--c);color:var(--ct)}.sec .res.hl span{color:var(--ct)}
+.sec .act{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--c);color:var(--ct);font:700 16px var(--f);letter-spacing:.03em;cursor:pointer}
+.sec .tab[aria-current=page]{background:var(--tint);color:var(--h2);box-shadow:inset 0 -3px 0 var(--c)}
+/* vista interior */
+.top{display:flex;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.back svg{width:16px;height:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 6px;color:var(--ac)}
+.card p{margin:0;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--go);color:var(--dk);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+/* barra inferior */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--in);border-top:1px solid var(--bd);box-shadow:0 -4px 14px rgba(0,36,24,.08);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+.bar .row{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:12px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em}
+.tab svg{width:24px;height:24px}
+.tab[aria-current=page]{background:var(--hi);color:var(--ac);box-shadow:inset 0 -3px 0 var(--go)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* ---- diseño de una pantalla: arriba título y UF, al centro la herramienta, abajo la barra ---- */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+body.sec::before{background:var(--c)}
+#scr{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#scr.sc{display:flex;flex-direction:column;overflow:hidden}
+.hd{margin-top:0;padding-top:0;flex:none}
+.hd.c .in{padding-block:10px;display:flex;align-items:center;gap:12px}
+.hd.c h1{margin:0;font-size:20px}
+.ufbar{top:0;flex:none}
+#frames{flex:1;min-height:0;position:relative}
+#frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.bar{position:static;flex:none;padding-bottom:6px}
+.ufbar .in{gap:8px}
+.dw{width:136px}
+.ufbar input[type=date]{font-size:14px;padding:6px 30px 6px 8px}
+.dw svg{right:8px}
+.ufv b{font-size:18px}
+.ib{gap:4px}
+.dr{display:flex;align-items:center;gap:6px}
+.dr .mini{min-width:38px;padding:0 6px}
+.lr{display:flex;align-items:center;gap:8px;margin-bottom:2px;min-height:20px}
+.lr label{margin:0}
+.lnk{margin:0;border:0;background:none;color:var(--h2,var(--ac));font:700 11px var(--f);letter-spacing:.04em;padding:2px 0;text-decoration:underline;cursor:pointer}
+.ib .mini{min-width:36px;padding:0 6px}
+#home{padding-bottom:16px}
+.lp{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;margin:22px 0 0;font-size:11px;line-height:1.5;color:var(--mut)}
+.lp span:first-child{width:100%;text-align:center;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.foot{margin-top:6px}
 </style>
 </head>
 <body>
-<header class="hd"><div><div class="brand">PARQUE DEL RECUERDO</div><h1>Cotiza Kaibil</h1></div></header>
-<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-uf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 8-9M15 7h5v5"/></symbol>
+  <symbol id="i-cz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-cm" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 11l8-7 8 7M6 10v10h12V10"/></symbol>
+  <symbol id="i-cp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v11H9zM5 15V4h10"/></symbol>
+  <symbol id="i-sh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ch" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-bk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-rs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+</svg>
+<div id="scr">
+  <header class="hd" id="hd"></header>
+  <div class="ufbar" id="ufb"><div class="in"><div><div class="lr"><label for="gd">Fecha UF</label><button class="lnk" type="button" data-act="today" id="ufb_h" hidden>Volver a hoy</button></div><div class="dr"><div class="dw"><input type="date" id="gd"><svg aria-hidden="true"><use href="#i-cal"/></svg></div><button class="mini" type="button" data-act="clear" id="ufb_c" hidden aria-label="Limpiar campos" title="Limpiar campos"><svg aria-hidden="true"><use href="#i-rs"/></svg></button></div></div>
+    <div class="ufv"><small id="ufb_l">UF</small><b id="ufb_v">—</b></div>
+    <div class="ib"><button class="mini" type="button" data-act="copyuf" aria-label="Copiar valor de la UF" id="cuf"><svg aria-hidden="true"><use href="#i-cp"/></svg></button></div></div></div>
+  <main class="in" id="home"></main>
+  <div id="frames" hidden></div>
+</div>
+<nav class="bar" id="nav" aria-label="Herramientas"></nav>
+<div id="ovr"></div>
 
-<section class="card">
-  <h2>UF hoy</h2>
-  <div class="two">
-    <div><span class="lb" style="margin-top:0">Fecha</span><input type="date" id="ud"></div>
-    <div><span class="lb" style="margin-top:0">Valor UF</span><input id="ufv" inputmode="decimal"></div>
-  </div>
-  <div class="tag" id="usrc"></div>
-  <button type="button" id="hoy">Volver a hoy</button>
-</section>
-
-<section class="card">
-  <h2>Producto</h2>
-  <span class="lb" style="margin-top:0">Parque</span>
-  <select id="pk"><option value="">Seleccione parque</option><option>pav1</option><option>pav2</option><option>pco</option><option>pph</option></select>
-  <span class="lb">Tipo de producto</span><select id="tp" disabled><option value="">Seleccione tipo</option></select>
-  <span class="lb">Capacidad</span><select id="cp" disabled><option value="">Seleccione capacidad</option></select>
-  <span class="lb">Sector</span><select id="sc" disabled><option value="">Seleccione sector</option></select>
-  <span class="lb">Modalidad</span><select id="md"><option value="NI">NI</option><option value="VT">VT</option></select>
-  <span class="lb">Precio lista</span>
-  <div class="two"><div class="out" id="pl_u">—</div><div class="out" id="pl_c">—</div></div>
-</section>
-
-<section class="card">
-  <h2>Financiamiento</h2>
-  <span class="lb" style="margin-top:0">Forma de pago</span>
-  <select id="fp"><option value="cr">Crédito con factor (hasta 120 cuotas)</option><option value="ct">12 cuotas precio contado</option></select>
-  <span class="lb">Pie (UF o pesos)</span>
-  <div class="two"><input id="pie_u" inputmode="decimal" placeholder="UF"><input id="pie_c" inputmode="decimal" placeholder="$ CLP"></div>
-  <div class="warn" id="pw" hidden></div>
-  <div class="two">
-    <div><span class="lb">Descuento (%)</span><input id="dsc" inputmode="decimal" placeholder="0"></div>
-    <div><span class="lb" id="nl">Cuotas (máx. 120)</span><input id="nc" inputmode="numeric" value="120"></div>
-  </div>
-</section>
-
-<section class="card res">
-  <h2>Cotización</h2>
-  <div class="rw rh"><span style="text-align:left"></span><span>UF</span><span>Pesos</span></div>
-  <div class="rw"><b>Precio lista</b><span id="r_pl_u">—</span><span id="r_pl_c">—</span></div>
-  <div class="rw"><b>Descuento</b><span id="r_ds_u">—</span><span id="r_ds_c">—</span></div>
-  <div class="rw"><b>Precio contrato</b><span id="r_ct_u">—</span><span id="r_ct_c">—</span></div>
-  <div class="rw"><b>Pie</b><span id="r_pi_u">—</span><span id="r_pi_c">—</span></div>
-  <div class="warn" id="pw2" hidden></div>
-  <div class="rw"><b>Saldo a financiar</b><span id="r_sa_u">—</span><span id="r_sa_c">—</span></div>
-  <div class="rw"><b>Tasa de interés anual</b><span id="r_ta" style="grid-column:2/4">5,40%</span></div>
-  <div class="rw"><b>Valor cuota mantención<small id="r_mt_n"></small></b><span id="r_mt_u">—</span><span id="r_mt_c">—</span></div>
-  <div class="rw hl"><b id="r_vc_l">Valor cuota</b><span id="r_vc_u">—</span><span id="r_vc_c">—</span></div>
-</section>
-
-<p class="foot">Listas de precios: PCO (08-08-2025), PPH (vigencia 29-07-2026), PAV2 (13-08-2026), PAV (06-08-2025). La cuota de mantención es el valor mensual que indica cada lista (0 si el producto no tiene mantención). Factores de la tabla de créditos en UF (tasa anual 5,40%). La disponibilidad se valida en Cotiza Ventas.</p>
-</main>
-
+<script src="jspdf.umd.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const fm=(x,d=2)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
-const U=x=>fm(x)+' UF',C=x=>'$'+fm(Math.round(x),0);
-function pn(v){v=(v||'').replace(/[\s$]/g,'');if(!v)return NaN;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)}
-
-const D={
-pav1:`#Sepultura 8-20
-F7|4301|3311|16.58
-F57·F21·F18·F08|3585|2530|16.58
-F11·F13·F14·F17·F23·F24·F30·F40·F42|2938|2057|16.58
-L9|3549|2484|16.58
-L7|3226|2258|16.58
-L8|2688|1882|16.58
-A5·A6·A11|2918|2042|14.24
-A12·A15|2027|1419|14.24
-S2|1682|1177|12.94
-S6|1542|1079|12.94
-B25|1188|831|11.65
-Sectores B|994|696|11.65
-B40|828|580|11.65
-#Sepultura 6-6
-L8|1904|1333|12.94
-A12·A15|1486|1040|10.36
-S6|1111|778|9.06
-B01·C01|1080|756|7.77
-Sectores B|776|544|7.77
-B40|646|452|7.77
-C04·C05·C07·C14·C15·C38·C18|610|427|5.83
-C12·C20·C22·C24·C26·C30|554|388|5.83
-C32|462|323|5.83
-#Sepultura 3-3
-L7|1600|1120|7.02
-L8|1334|933|7.02
-A15|1008|706|5.71
-S6|762|534|5.06
-B01·C01|720|504|4.40
-S4|693|485|5.06
-Sectores B|523|366|4.40
-I1·I2·I3|436|305|3.24
-I04|396|277|3.24
-Sectores D (solo NI)|330|0|3.24
-C36|513|359|3.24
-C02·C03·C08·C10·C20·C22·C24·C26·C28·C30|396|277|3.24
-C04·C05·C06·C07·C11·C12·C13·C14·C15·C16·C17·C18·C38|436|305|3.24
-C32|330|231|3.24
-#Familia unida 8-20
-A02|2109|1500|14.23
-S05|1567|1101|12.94
-B27|1027|723|11.66
-#Familia unida 6-8
-A02|1568|1122|10.36
-S07|1106|775|8.83
-B26|700|491|7.77
-#Familia unida 3-4
-A02|1090|788|5.71
-S07|738|518|4.93
-B26|468|329|4.40
-C34|454|318|3.24
-I04B|386|297|3.23
-#Familia unida 3-5
-I04A|438|337|3.23
-#Descanso de ceniza · Jardín familiar
-JDF9 (8 anf + 5 cin)|1283|858|3.78
-#Descanso de ceniza · Jardín cinerario
-JB25 (4 anf + 4 cin)|630|484|1.63
-JB25 (4 anf + 2 cin)|425|322|1.63
-JD04 Los Robles (4 anf + 2 cin)|293|214|1.29
-JD03 Los Robles (3 anf + 2 cin)|248|182|1.29
-JD02 Los Robles (2 anf + 2 cin)|201|149|1.29
-JD01 Los Robles (2 anf + 1 cin)|149|112|1.29
-#Descanso de ceniza · Jardín de flores
-RA1 (4 anf + 2 cin)|300|242|0
-RA2 (4 anf + 4 cin)|406|332|0
-RC1 (4 anf + 2 cin)|214|206|0
-RC2 (4 anf + 4 cin)|307|284|0
-RD5 (4 anf + 2 cin)|246|219|0
-RD6 (4 anf + 4 cin)|354|316|0
-#Descanso de ceniza · Jardín columbario
-JC18 (4 anf + 2 cin)|379|290|1.69
-JC18 (2 anf + 2 cin)|231|186|1.69
-#Descanso de ceniza · Columbario
-EL01·EL03 (2 anf + 2 cin)|221|202|0
-EL01 (3 anf + 2 cin)|270|247|0
-EL01·EL03 (4 anf + 2 cin)|320|292|0
-#Descanso de ceniza · Columbario vidriado
-EV01 12x18 (1 anf + 1 cin)|288|262|0
-EV01 (1 anf + 1 cin)|214|196|0
-EV02 12x18 ALT (1 anf + 1 cin)|288|262|0
-EV02 ALT (1 anf + 1 cin)|214|196|0
-EV02 12x18 (1 anf + 1 cin)|254|232|0
-EV03 ALT (1 anf + 1 cin)|214|196|0
-EV04 ALT (1 anf)|200|182|0
-EV04 (1 anf)|176|160|0
-EV04 12x18 (1 anf)|240|218|0
-EV04 12x18 ALT (1 anf)|274|248|0
-EV01 ALT·EV02 ALT·EV03 ALT (2 anf + 1 cin)|347|317|0
-EV01 24x24·EV02 24x24·EV03 24x24 (2 anf + 1 cin)|800|727|0
-EV03 CURVO (2 anf + 1 cin)|360|329|0
-EV03 ALT-CURVO (2 anf + 1 cin)|410|374|0
-EV04 CURVO (2 anf)|346|315|0
-EV04 ALT (2 anf)|332|302|0
-EV04 ALT-CURVO (2 anf)|396|360|0
-EV04 (2 anf)|291|265|0
-EV04 24x24 (2 anf)|786|713|0
-#Descanso de ceniza · Jardín col-mausoleo
-JD08 (8 anf + 4 cin)|525|412|1.26
-JD8B (8 anf + 5 cin)|558|445|1.26
-JA2 (8 anf + 4 cin)|491|388|2.52
-JS06 (8 anf + 5 cin)|761|559|2.52
-#Descanso de ceniza · Mausoleo
-MR02 (1 anf + 1 cin)|81|0|0
-#Descanso de ceniza · Columbario circular
-CD6 niv 2-3-4 (2 anf + 2 cin)|239|181|0
-CD6 niv 1-5-6 (2 anf + 2 cin)|248|244|0
-CD3 niv 2-3-4 (2 anf + 1 cin)|215|209|0
-CD3 niv 1-5-6 (2 anf + 1 cin)|188|132|0
-CD2 niv 2-3-4 (2 anf + 2 cin)|180|135|0
-CD2 niv 1-5-6 (2 anf + 2 cin)|178|135|0
-CD1 niv 2-3-4 (2 anf + 1 cin)|152|107|0
-CD1 niv 1-5-6 (2 anf + 1 cin)|145|102|0`,
-pav2:`#Sepultura 8-20
-F50·F58|1771|1240|16.82
-F2|2400|1680|16.82
-S1·S2|1000|700|12.94
-B50·B55·B54|737|516|11.66
-B58|614|430|11.66
-#Sepultura 6-6
-B50·B54·B55|532|372|7.77
-B58|443|310|7.77
-C53|515|360|7.06
-C52|496|347|7.06
-C55|413|289|7.06
-D51|485|340|6.35
-D52·D54|341|239|6.35
-E50·E53·E52·E56|323|226|5.63
-E51|301|211|5.63
-S2·S1|714|500|9.05
-#Sepultura 3-3
-B50·B55·B54|385|270|5.18
-B58|321|225|5.18
-C52|329|230|3.53
-C53|312|218|3.53
-C55|274|192|3.53
-D51|331|232|3.17
-D52·D54|240|168|3.17
-E50·E52·E53·E56|229|160|2.81
-E51|210|147|2.81
-S2·S1|500|350|6.86
-#Familia unida 6-8 (1 cin)
-C54|577|404|7.06
-D54|444|295|6.35
-D51|526|381|6.35
-E54·E55|413|290|5.63
-#Familia unida 3-4 (1 cin)
-C54|397|278|3.53
-D54|296|208|3.17
-D51|372|273|3.17
-E52|270|201|2.81
-E54·E55|274|193|2.81
-#Descanso de ceniza · Jardín Cin.
-JS1 (S1) (4 anf + 4 cin)|356|295|1.00
-JS2 (S2) (4 anf + 4 cin)|489|376|1.27
-JS2B (8 anf + 5 cin)|797|613|2.54
-JE1 (2 anf + 2 cin)|211|148|1.26
-JE8 (8 anf + 5 cin)|614|430|2.52
-#Descanso de ceniza · Jardín de flores
-RE1 (4 anf + 2 cin)|204|170|0
-RE2 (4 anf + 4 cin)|350|235|0
-#Descanso de ceniza · Memorial
-MR2 (2 anf + 2 cin)|180|157|0
-MR3 (3 anf + 3 cin)|223|190|0
-#Descanso de ceniza · Col. del Recuerdo
-CR4 (6 anf + 6 cin)|598|418|0
-CR5 (6 anf + 6 cin)|0|418|0`,
-pph:`#Sepultura 3 para 3
-C12|203|145|2.65
-#Sepultura 4 para 4
-C10|168|0|2.65
-S15·S17·S18·S19·S20·S21·S22·S23·S24·S25·S27|229|160|2.65
-D01·D05·D06·D07·D10·D11·D13·D14·D15|218|152|2.65
-B01·B04·B07|218|152|2.65
-C01·C03·C04·C05·C09·C11|218|152|2.65
-#Sepultura 4 para 7
-S02·S03·S36|250|175|2.65
-L20·L22·L26·L27·L28·L29·L30·L31|250|175|3.33
-#Sepultura 6 para 12
-S46|402|277|5.29
-S15|421|290|5.28
-D17|522|360|3.93
-#Sepultura 8 para 14
-B03·B06|588|400|4.85
-#Sepultura 8 para 20
-P20·P22|696|471|7.45
-F02·F04·F07·F23·F24·F26·F27|1857|1300|14.23
-F20·F21·F42|1857|1300|14.23
-#Familia unida 8 para 20 + 3 cin
-F30·F31|2039|1459|16.81
-#Familia unida 4 para 5
-C07·C08·S38|259|193|3.07
-#Familia unida 4 para 8
-D08·D16|291|216|3.07
-B05·B08|291|216|3.07
-#Descanso de ceniza · Jardín Cinerario
-JS18(2) redonda (4 cap, 2 cin)|201|165|1.51
-J07·JL07 (7 cap, 3 cin)|345|244|2.52
-JL02 (4 cap, 2 cin)|216|175|1.05
-JF01 (8 cap, 5 crem)|780|613|3.50
-#Descanso de ceniza · Columbario del Recuerdo
-CR1 (6 cap, 2 crem)|302|212|0
-CR7·CR8 (6 cap, 6 crem)|520|364|0
-#Descanso de ceniza · Columbario Circ.
-CS12·CS13·CS14 (2 cap, 1 cin)|162|151|0
-CL11·CL15·CL16 (2 cap, 2 cin)|195|184|0
-CL12·CL13·CL14 (2 cap, 2 cin)|200|189|0
-#Descanso de ceniza · Memorial del Recuerdo
-ML02·ML04 (2 cap, 2 crem)|180|157|0
-ML03 (3 cap, 3 crem)|223|191|0
-#Descanso de ceniza · Jardín de flores
-RD1 (4 cap, 2 crem)|198|148|0
-RD04·RD05 (4 cap, 4 crem)|390|262|0`,
-pco:`#Sepultura familiar 8 para 20
-A07|745|536|9.91
-#Jardín familiar 8 para 20
-F07|1456|1166|15.54
-F12|1646|1316|15.54
-F14·F15|1500|1200|15.54
-F22|1880|1500|15.54
-F23 (F22)|2625|2100|15.54
-F25·F36·F40|1375|1100|15.54
-#Mausoleo 8 para 20
-B14|748|539|9.05
-B15|633|510|9.05
-#Sepultura 4 para 7
-B12 (Prime)|306|221|2.90
-B12|278|201|2.90
-B11|324|233|2.90
-B15 (Prime)|306|221|2.90
-B15|278|201|2.90
-B22|311|249|2.90
-C21 (Prime)|284|205|2.90
-C23 (Prime)|268|195|2.90
-C24 (Prime)|284|205|2.90
-C25 (Prime)|282|204|2.90
-#Sepultura 4 para 4
-C20·C23 (Prime)|261|189|2.90
-C21·C24 (Prime)|209|167|2.90
-#Sepultura 3 para 3
-B40|235|188|2.90
-C40|188|150|2.90
-#Sepultura 6 para 6
-C40|281|225|5.81
-#Familia unida 4 para 8
-B10 (Prime)|387|275|2.90
-B10|353|251|2.90
-B14 (Prime)|387|275|2.90
-B14|353|251|2.90
-C22 (Prime)|296|238|2.90
-C36 (Prime)|315|241|2.90
-C36|287|220|2.90
-#Familia unida 4 para 5
-C36 (Prime)|295|210|2.90
-B14 (Prime)|289|233|2.90
-B14|264|213|2.90
-#Familia unida 3 para 4
-C40|229|191|2.90
-#Familia unida 3 para 5
-C41 (Prime)|275|226|2.90
-#Descanso de ceniza · Jardín Cinerario
-JC01 (4 para 4)|188|152|0
-#Descanso de ceniza · Jardín Cinerario Familiar
-JCF8 (8 para 8)|495|415|2.76
-#Descanso de ceniza · Columbario Circular
-CC44 (4 para 4)|200|189|0
-#Descanso de ceniza · Memoriales
-MC03 (3 para 3)|223|191|0
-MC02 (2 para 2)|180|157|0
-#Descanso de ceniza · Jardín de flores
-RD7 (4 ánforas)|250|235|0
-RD5 (3 ánforas)|209|201|0`};
-const P={},CE=/cinerario|columbario|flores|memorial/i;
-for(const k in D){let d='';P[k]=[];D[k].split('\n').forEach(l=>{if(l[0]==='#')d=l.slice(1);else{const a=l.split('|');P[k].push({s:a[0],d,p:[+a[1],+a[2]],ma:+a[3]})}})}
-
-const FT=[10043923,5032966,3362658,2527512,2026431,1692382,1453780,1274833,1135655,1024317,933224,857316,793089,738039,690332,648590,611761,579025,549737,523380,499534,477857,458067,439928,423240,407838,393578,380337,368011,356508,345747,335661,326186,317270,308864,300926,293418,286306,279560,273152,267057,261253,255720,250439,245393,240567,235948,231522,227277,223202,219288,215525,211904,208419,205060,201822,198699,195683,192771,189955,187233,184599,182049,179580,177187,174867,172616,170432,168312,166253,164253,162308,160418,158578,156789,155046,153350,151697,150086,148517,146986,145493,144036,142615,141227,139872,138549,137256,135992,134757,133549,132368,131212,130082,128975,127892,126832,125794,124777,123780,122804,121847,120909,119989,119087,118203,117335,116483,115648,114828,114023,113233,112457,111695,110946,110211,109488,108778,108080,107394].map(x=>x/1e7);
-
-/* filas del cotizador: parque, tipo, capacidad y sector */
-const ORD=['Sepultura tradicional','Familia Unida','Descanso de ceniza'];
-const ty=d=>/^Descanso de ceniza/.test(d)?'Descanso de ceniza':/^Familia unida/i.test(d)?'Familia Unida':'Sepultura tradicional';
-const R=[];
-for(const k in P)P[k].forEach(x=>{
-  const t=ty(x.d),m=x.s.match(/^(.*?)\s*\(([^)]*)\)\s*$/),base=m?m[1]:x.s,par=m?m[2]:'';
-  let cap,ann='',tp='';
-  if(t==='Descanso de ceniza'){tp=x.d.split(' · ')[1]||'';cap=(par||'—')+' · '+tp}
-  else{cap=x.d.replace(/^(Sepultura familiar|Sepultura|Familia unida|Jardín familiar|Mausoleo)\s*/i,'')||x.d;ann=par}
-  base.split('·').forEach(tk=>R.push({k,t,cap,sec:tk.trim()+(ann?' ('+ann+')':'')+(tp?' · '+tp:''),x}));
-});
-const A={};
-function fill(id,arr,ph){A[id]=arr;const s=$(id);s.innerHTML='<option value="">'+ph+'</option>'+arr.map((v,i)=>'<option value="'+i+'">'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('');s.disabled=!arr.length}
-const val=id=>{const v=$(id).value;return v===''?null:A[id][+v]};
-const row=()=>{const k=$('pk').value,t=val('tp'),c=val('cp'),s=val('sc');return k&&t&&c&&s?R.find(r=>r.k===k&&r.t===t&&r.cap===c&&r.sec===s):null};
-function onPk(){const k=$('pk').value;fill('tp',ORD.filter(t=>R.some(r=>r.k===k&&r.t===t)),'Seleccione tipo');onTp()}
-function onTp(){const k=$('pk').value,t=val('tp');fill('cp',[...new Set(R.filter(r=>r.k===k&&r.t===t).map(r=>r.cap))],'Seleccione capacidad');onCp()}
-function onCp(){const k=$('pk').value,t=val('tp'),c=val('cp');fill('sc',[...new Set(R.filter(r=>r.k===k&&r.t===t&&r.cap===c).map(r=>r.sec))],'Seleccione sector');onSc()}
-function onSc(){
-  const r=row(),o=$('md').options;
-  o[0].disabled=!!r&&!(r.x.p[0]>0);o[1].disabled=!!r&&!(r.x.p[1]>0);
-  if(o[$('md').selectedIndex].disabled)$('md').selectedIndex=o[0].disabled?1:0;
-  calc();
-}
-
-/* UF por fecha: valores oficiales del día 9 de cada mes; los días intermedios se calculan con la fórmula de reajuste */
+const TZ='America/Santiago';
 const dn=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
-const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Santiago'});
-const AN={"2026-09-09":40885.63,"2026-10-09":41130.94,"2026-11-09":41295.46,"2026-12-09":41501.94,"2027-01-09":41750.95};
-const AK=Object.keys(AN),AF=AK[0],AL=AK[AK.length-1];
-function ufAt(s){for(let i=0;i<AK.length-1;i++){const a=AK[i],b=AK[i+1];if(s>=a&&s<=b)return Math.round(AN[a]*Math.pow(AN[b]/AN[a],(dn(s)-dn(a))/(dn(b)-dn(a)))*100)/100}return null}
-let ufd=AN[AL];
-const uf=()=>{const v=pn($('ufv').value);return v>0?v:ufd};
+const dsn=n=>new Date(n*864e5).toISOString().slice(0,10);
+const today=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const fm=(x,d=2)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const C=x=>'$'+fm(Math.round(x),0);
 const fd=s=>s.split('-').reverse().join('-');
-function setDate(){
-  const s=$('ud').value||today;let v=ufAt(s),n='';
-  if(v==null){
-    if(s>AL){v=AN[AL];n='Sin dato posterior al '+fd(AL)+': se usa ese valor. Puedes escribir la UF a mano.'}
-    else{v=ufd;n='Sin dato antes del '+fd(AF)+'. Escribe la UF de esa fecha a mano.'}
-  }
-  ufd=v;$('ufv').value=fm(v);$('usrc').textContent=n||'UF oficial del '+fd(s)+' (editable)';
-  syncPie();calc();liveUF(s);
+const r2=v=>Math.round(v*100)/100;
+const $=id=>document.getElementById(id);
+/* ---------- UF: una sola fuente para las tres herramientas ---------- */
+const A={"2026-09-09":40885.63,"2026-10-09":41130.94,"2026-11-09":41295.46,"2026-12-09":41501.94,"2027-01-09":41750.95};
+const X={"2026-11-17":41350.42,"2026-11-18":41357.30};
+const LIVE={};
+const AK=Object.keys(A),AF=AK[0],AL=AK[AK.length-1];
+/* después del 9-ene-2027 no hay valor oficial: se estima con la variación mensual promedio de nov-2026 a ene-2027 */
+const EF=Math.pow(A[AL]/A['2026-11-09'],1/2),B={};
+(()=>{let p=A[AL];for(let m=2;m<=12;m++){p=Math.round(p*EF*100)/100;B['2027-'+String(m).padStart(2,'0')+'-09']=p}})();
+const BK=Object.keys(B),BL=BK[BK.length-1];
+function uf(s){
+  if(LIVE[s]!=null)return LIVE[s];
+  if(X[s]!=null)return X[s];
+  const AB=Object.assign({},A,B),k=Object.keys(AB).sort();
+  for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(s>=a&&s<=b)return r2(AB[a]*Math.pow(AB[b]/AB[a],(dn(s)-dn(a))/(dn(b)-dn(a))))}
+  return null;
 }
+const est=s=>s>AL&&LIVE[s]==null&&X[s]==null;
+const clampD=d=>!d?today:(d<AF?AF:d>BL?BL:d);
+/* estado compartido: la fecha y el valor de la UF son uno solo para las tres herramientas */
+const G={date:clampD(today)};
+const ufv=()=>uf(G.date)??A[AF];
+
+const T={
+  'uf-hoy':{n:'UF HOY',ic:'i-uf',d:'Valor de la UF y conversión a pesos',cls:'b-uf',th:'t-uf',src:'apps/ufhoy.html'},
+  'cotizador':{n:'COTIZADOR',ic:'i-cz',d:'Cotiza productos nuevos de los 4 parques',cls:'b-cz',th:'t-cz',src:'apps/cotizador.html'},
+  'cmv':{n:'CMV',ic:'i-cm',d:'Calculadora de upgrade entre parques',cls:'b-cm',th:'t-cm',src:'apps/cmv.html'}
+};
+const ico=(id,c)=>'<svg'+(c?' class="'+c+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>';
+
+/* ---------- barra UF ---------- */
+const FR={};
+const ufLabel=()=>LIVE[G.date]!=null?'UF · en vivo':est(G.date)?'UF · estimada':'UF · oficial';
+function paintUf(){
+  const g=$('gd');if(g.value!==G.date)g.value=G.date;
+  $('ufb_v').textContent=(est(G.date)?'≈ ':'')+'$'+fm(ufv());
+  $('ufb_l').textContent=ufLabel();
+  $('ufb_h').hidden=G.date===today;
+}
+function bcast(){
+  const m={type:'ck-uf',date:G.date,value:ufv()};
+  Object.values(FR).forEach(f=>{try{f.contentWindow.postMessage(m,'*')}catch(e){}});
+}
+let liveBusy='';
 async function liveUF(s){
+  if(LIVE[s]!=null||liveBusy===s)return;liveBusy=s;
   try{
-    const [y,m,d]=s.split('-');
-    const r=await fetch('https://mindicador.cl/api/uf/'+d+'-'+m+'-'+y);
+    const [y,m,d]=s.split('-'),c=new AbortController();setTimeout(()=>c.abort(),5000);
+    const r=await fetch('https://mindicador.cl/api/uf/'+d+'-'+m+'-'+y,{signal:c.signal});
     const j=await r.json(),x=j.serie&&j.serie[0]&&j.serie[0].valor;
-    if(x>0&&$('ud').value===s&&document.activeElement!==$('ufv')){ufd=x;$('ufv').value=fm(x);$('usrc').textContent='UF oficial del '+fd(s)+' (en vivo, editable)';syncPie();calc()}
+    if(x>0){LIVE[s]=x;if(G.date===s){paintUf();bcast()}}
   }catch(e){}
+  liveBusy='';
+}
+function setDate(d){
+  d=clampD(d);
+  if(d===G.date)return;
+  G.date=d;paintUf();bcast();liveUF(d);
 }
 
-/* pie en UF y pesos */
-function syncPie(){const v=pn($('pie_u').value);$('pie_c').value=isNaN(v)?'':fm(Math.round(v*uf()),0)}
-
-function put(id,v,u){if(isNaN(v)){$('r_'+id+'_u').textContent='—';$('r_'+id+'_c').textContent='—';return}const r=Math.round(v*100)/100;$('r_'+id+'_u').textContent=U(r);$('r_'+id+'_c').textContent=C(r*u)}
-function calc(){
-  const u=uf(),r=row(),mi=$('md').value==='VT'?1:0;
-  const lista=r?r.x.p[mi]:NaN,ma=r?(r.x.ma||0):NaN;
-  $('pl_u').textContent=isNaN(lista)?'—':U(lista);$('pl_c').textContent=isNaN(lista)?'—':C(lista*u);
-  let d=pn($('dsc').value);d=isNaN(d)?0:Math.min(100,Math.max(0,d));
-  const desc=Math.round(lista*d)/100,ct=lista-desc;
-  let pie=pn($('pie_u').value);pie=isNaN(pie)?0:pie;
-  const bad=!isNaN(ct)&&pie>ct+1e-9,sa=(isNaN(ct)||bad)?NaN:ct-pie;
-  const wm=bad?'⚠ El pie ('+U(pie)+') es mayor que el precio contrato ('+U(ct)+'). Revisa el valor digitado.':'';
-  ['pw','pw2'].forEach(i=>{$(i).hidden=!bad;$(i).textContent=wm});
-  const ct12=$('fp').value==='ct',n=ct12?12:Math.round(pn($('nc').value)),ok=n>=1&&n<=120,f=ok&&!ct12?FT[n-1]:NaN;
-  put('pl',lista,u);put('ds',desc,u);put('ct',ct,u);put('pi',isNaN(lista)?NaN:pie,u);put('sa',sa,u);
-  put('mt',ma,u);
-  $('r_mt_n').textContent=isNaN(ma)?'':(ma>0?'Cuota mensual según lista':'Sin mantención');
-  $('r_vc_l').textContent='Valor cuota'+(ct12?' (12 cuotas contado)':ok?' ('+n+' cuotas)':'');
-  $('r_ta').textContent=ct12?'0% · sin interés':'5,40%';
-  put('vc',isNaN(sa)?NaN:ct12?sa/12:(ok?sa*f:NaN),u);
+/* ---------- navegación ---------- */
+function bar(cur){
+  const it=[['inicio','Inicio','i-home'],...Object.entries(T).map(([k,v])=>[k,v.n,v.ic])];
+  return '<div class="row">'+it.map(([k,n,i])=>'<a class="tab" href="#'+k+'"'+(k===cur?' aria-current="page"':'')+'>'+ico(i)+n+'</a>').join('')+'</div>';
 }
+/* ---------- listas de precios: aviso por antigüedad ---------- */
+const LISTAS=[['PAV','pav1','2025-08-06'],['PCO','pco','2025-08-08'],['PPH','pph','2026-07-29'],['PAV2','pav2','2026-08-13']];
+function listas(){
+  return '<footer class="lp" aria-label="Listas de precios"><span>Listas de precios</span>'+LISTAS.map(([n,p,d])=>'<span>'+n+' · '+fd(d)+'</span>').join('')+'</footer>';
+}
+function homeHTML(){
+  return '<p class="lbl">Herramientas</p><div class="menu">'+
+  Object.entries(T).map(([k,v])=>'<a class="btn '+v.cls+''+'" href="#'+k+'"><span class="ic">'+ico(v.ic)+'</span><span><strong>'+v.n+'</strong><span class="d">'+v.d+'</span></span>'+ico('i-ch','chev')+'</a>').join('')+
+  '</div>'+listas()+'<p class="foot">Cotiza Kaibil · versión 1.0</p>';
+}
+function ensureFrame(k){
+  if(FR[k])return;
+  const f=document.createElement('iframe');
+  f.title=T[k].n;f.src=T[k].src;f.setAttribute('loading','eager');
+  f.addEventListener('load',()=>{try{f.contentWindow.postMessage({type:'ck-uf',date:G.date,value:ufv()},'*')}catch(e){}});
+  $('frames').appendChild(f);FR[k]=f;
+}
+function render(){
+  const k=location.hash.slice(1),sec=!!T[k];
+  document.body.className=sec?'sec '+T[k].th:'';
+  $('scr').classList.toggle('sc',sec);
+  $('hd').className='hd'+(sec?' c':'');
+  $('hd').innerHTML=sec?
+    '<div class="in"><a class="back" href="#inicio">'+ico('i-bk')+'Inicio</a><h1>'+T[k].n+'</h1></div>':
+    '<div class="in"><div class="brand">Parque del Recuerdo</div><h1>Cotiza Kaibil</h1></div>';
+  $('ufb_c').hidden=!(k==='cotizador'||k==='cmv');
+  $('home').hidden=sec;$('frames').hidden=!sec;
+  if(sec){ensureFrame(k);Object.keys(FR).forEach(x=>{FR[x].hidden=x!==k})}
+  else{$('home').innerHTML=homeHTML();$('scr').scrollTop=0}
+  $('nav').innerHTML=bar(sec?k:'inicio');
+}
+addEventListener('hashchange',()=>{closeQ();render()});
 
-$('pk').addEventListener('change',onPk);$('tp').addEventListener('change',onTp);
-$('cp').addEventListener('change',onCp);$('sc').addEventListener('change',onSc);
-let nPrev='120';
-$('fp').addEventListener('change',()=>{
-  const ct=$('fp').value==='ct',nc=$('nc');
-  if(ct){nPrev=nc.value||'120';nc.value='12'}else nc.value=nPrev;
-  nc.disabled=ct;$('nl').textContent=ct?'Cuotas (fijas en 12)':'Cuotas (máx. 120)';calc();
+/* ---------- cotización PDF: los valores llegan desde la herramienta tal como se ven en pantalla ---------- */
+let Qd=null,Qk=null,cliente='';
+/* en el visor de Claude la descarga pasa por la capacidad downloads; en la app instalada se usa el enlace normal */
+let DLS=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(x=>{DLS=x}).catch(()=>{})}catch(e){}
+const fname=()=>{const c=cliente.trim().replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ0-9 ]/g,'').replace(/ +/g,'-');return 'Cotizacion-'+Qd.name+(c?'-'+c:'')+'-'+G.date+'.pdf'};
+const ufTxt=()=>(est(G.date)?'aprox. ':'')+'$'+fm(ufv());
+function qtext(){
+  const q=Qd,L=['COTIZA KAIBIL · Cotización '+q.name,'Fecha: '+fd(G.date)];
+  if(cliente.trim())L.push('Cliente: '+cliente.trim());
+  L.push('UF del '+fd(G.date)+': '+ufTxt()+(est(G.date)?' (estimada)':''),'Producto: '+q.prod,'');
+  q.rows.forEach(r=>L.push(r.t?r.l+': '+r.t:r.l+': '+r.u+' UF ('+r.c+')'));
+  L.push('','Valores referenciales sujetos a vigencia de las listas de precios.');
+  return L.join('\n');
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function paper(){
+  const q=Qd;
+  return '<div class="paper"><div class="ph"><small>Parque del Recuerdo · Cotización '+esc(q.name)+'</small><b>Cotiza Kaibil</b></div>'+
+   '<div class="pi"><span>Fecha: <b>'+fd(G.date)+'</b></span><span>UF del día: <b>'+ufTxt()+'</b>'+(est(G.date)?' (estimada)':'')+'</span><span>Cliente: <b id="pcl">'+esc(cliente.trim()||'—')+'</b></span><span>Producto: <b>'+esc(q.prod)+'</b></span></div>'+
+   '<table class="pt"><thead><tr><th></th><th>UF</th><th>Pesos</th></tr></thead><tbody>'+
+   q.rows.map(r=>r.t?'<tr><td>'+esc(r.l)+'</td><td colspan="2">'+esc(r.t)+'</td></tr>':'<tr'+(r.hl?' class="hl"':'')+'><td>'+esc(r.l)+(r.n?'<br><small style="font-weight:400;color:var(--mut)">'+esc(r.n)+'</small>':'')+'</td><td>'+esc(r.u)+'</td><td>'+esc(r.c)+'</td></tr>').join('')+
+   '</tbody></table><div class="pn">Valores referenciales sujetos a la vigencia de las listas de precios.</div></div>';
+}
+const waHref=()=>'https://wa.me/?text='+encodeURIComponent(qtext());
+function openQ(k,q){
+  Qk=k;Qd=q;const v=T[k];
+  $('ovr').innerHTML='<div class="ov sec '+v.th+'" id="ovl"><div class="sheet" role="dialog" aria-modal="true" aria-label="Cotización PDF"><div class="sh"><b>Cotización '+esc(q.name)+'</b><button class="mini" type="button" data-act="closeq" id="cq">Cerrar</button></div>'+
+   '<label class="fld" for="cli">Nombre del cliente (opcional)</label><input type="text" id="cli" value="'+esc(cliente)+'" autocomplete="off" placeholder="Ej.: Juan Pérez">'+
+   paper()+
+   '<div class="acts"><button class="ab pri" type="button" data-act="share">'+ico('i-sh')+'Compartir PDF</button>'+
+   '<button class="ab" type="button" data-act="dl">'+ico('i-dl')+'Descargar PDF</button>'+
+   '<a class="ab" id="wa" target="_blank" rel="noopener" href="'+waHref()+'">WhatsApp</a>'+
+   '<button class="ab wide" type="button" data-act="cptxt">Copiar texto</button></div>'+
+   '<p class="qs" id="qs" role="status"></p></div></div>';
+  $('cq').focus();
+}
+function closeQ(){Qk=null;Qd=null;$('ovr').innerHTML=''}
+const st=t=>{const e=$('qs');if(e)e.textContent=t};
+function pdfDoc(){
+  if(!window.jspdf)throw new Error('nolib');
+  const q=Qd,d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=16,R=W-M;
+  d.setFillColor(0,112,84);d.rect(0,0,W,34,'F');d.setFillColor(0,36,24);d.rect(0,0,W,3,'F');d.setFillColor(232,164,24);d.rect(0,34,W,1.6,'F');
+  d.setTextColor(255,255,255);d.setFont('helvetica','normal');d.setFontSize(9);d.text('PARQUE DEL RECUERDO',M,12);
+  d.setFont('helvetica','bold');d.setFontSize(24);d.text('Cotiza Kaibil',M,25);
+  d.setFontSize(11);d.text('Cotización '+q.name,R,25,{align:'right'});
+  let y=46;d.setTextColor(38,52,69);d.setFontSize(10.5);
+  const info=[['Fecha',fd(G.date)],['Cliente',cliente.trim()||'—'],['UF del día',ufTxt()+' ('+fd(G.date)+')'+(est(G.date)?' estimada':'')]];
+  info.forEach(([a,b])=>{d.setFont('helvetica','bold');d.text(a+':',M,y);d.setFont('helvetica','normal');d.text(b,M+28,y);y+=6});
+  d.setFont('helvetica','bold');d.text('Producto:',M,y);d.setFont('helvetica','normal');
+  const pl=d.splitTextToSize(q.prod,R-M-28);d.text(pl,M+28,y);y+=6*pl.length+6;
+  const cu=R-52,rowH=10;
+  d.setFillColor(240,244,248);d.rect(M,y,R-M,8,'F');d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(86,102,121);
+  d.text('UF',cu,y+5.5,{align:'right'});d.text('PESOS',R-3,y+5.5,{align:'right'});y+=8;
+  q.rows.forEach(r=>{
+    const h=r.n?rowH+3:rowH;
+    if(r.hl){d.setFillColor(0,112,84);d.rect(M,y,R-M,h,'F');d.setTextColor(255,255,255)}else{d.setDrawColor(211,220,230);d.line(M,y+h,R,y+h);d.setTextColor(38,52,69)}
+    d.setFont('helvetica','bold');d.setFontSize(10.5);d.text(r.l,M+3,y+6.5);
+    if(r.n){d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(86,102,121);d.text(r.n,M+3,y+10.8)}
+    if(r.hl)d.setTextColor(255,255,255);else d.setTextColor(38,52,69);
+    d.setFont('helvetica',r.hl?'bold':'normal');d.setFontSize(10.5);
+    if(r.t)d.text(r.t,R-3,y+6.5,{align:'right'});else{d.text(r.u,cu,y+6.5,{align:'right'});d.text(r.c,R-3,y+6.5,{align:'right'})}
+    y+=h;
+  });
+  y+=10;d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(86,102,121);
+  d.text(d.splitTextToSize('Valores referenciales sujetos a la vigencia de las listas de precios. Las cifras en UF se muestran con 2 decimales y los pesos se calculan con esa UF por el valor de la UF del día.',R-M),M,y);
+  d.setFillColor(232,164,24);d.rect(0,291,W,1.2,'F');
+  return d;
+}
+const pdfBlob=()=>pdfDoc().output('blob');
+function copyText(t,ok){
+  const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}catch(e){ok(true)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>ok()).catch(fb);else fb();
+}
+async function act(a,el){
+  if(a==='today')setDate(today);
+  else if(a==='clear'){const k=location.hash.slice(1);if(FR[k]&&(k==='cotizador'||k==='cmv'))FR[k].src=T[k].src}
+  else if(a==='copyuf')copyText(fm(ufv()),f=>{el.setAttribute('aria-label',f?'No se pudo copiar':'Copiado');const o=el.innerHTML;el.textContent=f?'Error':'Copiado';setTimeout(()=>{el.innerHTML=o;el.setAttribute('aria-label','Copiar valor de la UF')},1100)});
+  else if(a==='closeq')closeQ();
+  else if(a==='cptxt')copyText(qtext(),f=>st(f?'No se pudo copiar el texto.':'Texto copiado. Pégalo en el mensaje.'));
+  else if(a==='dl'){
+    try{
+      const blob=pdfBlob(),name=fname();
+      if(DLS){const r=await DLS.save({filename:name,data:blob});st(r&&r.status==='saved'?'PDF guardado: '+name:'Listo.')}
+      else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st('PDF generado: '+name+'. Si el navegador no lo descarga, usa Compartir.')}
+    }catch(e){st(e&&e.message==='nolib'?'No se pudo cargar el generador de PDF. Revisa la conexión.':e&&e.code==='declined'?'Descarga cancelada.':'No se pudo guardar el PDF.')}
+  }
+  else if(a==='share'){
+    try{
+      const blob=pdfBlob(),file=new File([blob],fname(),{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Cotización '+Qd.name,text:'Cotización Cotiza Kaibil'});st('Listo.')}
+      else st('Compartir el PDF funciona en la app instalada en el celular. Aquí puedes usar WhatsApp (texto) o Copiar texto.');
+    }catch(e){if(e&&e.name==='AbortError')return;st(e&&e.message==='nolib'?'No se pudo cargar el generador de PDF. Revisa la conexión.':'No se pudo compartir desde aquí. Usa WhatsApp o Copiar texto.')}
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(el){act(el.dataset.act,el);return}
+  if(e.target.id==='ovl')closeQ();
+  if(e.target.id==='gd'&&e.target.showPicker){try{e.target.showPicker()}catch(_){}}
 });
-$('md').addEventListener('change',calc);
-$('dsc').addEventListener('input',calc);$('nc').addEventListener('input',calc);
-$('pie_u').addEventListener('input',()=>{syncPie();calc()});
-$('pie_c').addEventListener('input',()=>{const v=pn($('pie_c').value);$('pie_u').value=isNaN(v)?'':fm(v/uf());calc()});
-$('ufv').addEventListener('input',()=>{syncPie();calc()});
-$('ud').addEventListener('input',setDate);
-$('hoy').addEventListener('click',()=>{$('ud').value=today>AL?AL:today;setDate()});
-$('ud').min=AF;$('ud').max=AL;$('ud').value=today>AL?AL:today;
-setDate();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('change',e=>{if(e.target.id==='gd')setDate(e.target.value||today)});
+document.addEventListener('input',e=>{if(e.target.id==='cli'){cliente=e.target.value;const p=$('pcl');if(p)p.textContent=cliente.trim()||'—';const w=$('wa');if(w&&Qd)w.href=waHref()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Qd)closeQ()});
+
+/* ---------- mensajes de las herramientas ---------- */
+addEventListener('message',e=>{
+  const d=e.data;if(!d||typeof d!=='object')return;
+  const k=Object.keys(FR).find(x=>FR[x].contentWindow===e.source);if(!k)return;
+  if(d.type==='ck-ready'){try{e.source.postMessage({type:'ck-uf',date:G.date,value:ufv()},'*')}catch(_){}}
+  else if(d.type==='ck-date'&&typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date))setDate(d.date);
+  else if(d.type==='ck-quote'&&d.rows&&d.rows.length&&k===location.hash.slice(1))openQ(k,{name:String(d.name||T[k].n),prod:String(d.prod||''),rows:d.rows});
+});
+$('gd').min=AF;$('gd').max=BL;
+paintUf();render();liveUF(G.date);
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

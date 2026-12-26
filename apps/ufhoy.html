@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UF HOY</title>
+<meta name="claude:search" content="Conversor y consulta de la UF diaria en pesos chilenos: valor del día con variación, conversor UF a CLP y CLP a UF por fecha, y tabla de 5 días antes y 5 después de hoy que se pueden seleccionar. Valores oficiales hasta enero de 2027 y estimaciones marcadas después. Similar a ufhoy.">
+<style>
+:root{color-scheme:light;--bg:#f0f4f8;--card:#fff;--tx:#263445;--mut:#566679;--ac:#00707f;--bd:#d3dce6;--up:#007054;--dn:#d63a3a;--hi:#dff3f6;--te:#009cb0;--dk:#002418;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:20px;margin:0}
+h2{font-size:15px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--hi);color:var(--ac);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.lbl{color:var(--mut);font-size:14px}
+.big{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+input{width:100%;margin-top:4px;padding:12px;font-size:18px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input:focus{outline:2px solid var(--ac);outline-offset:0}
+#msg{font-size:13px;color:var(--mut);margin:10px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;text-align:right;border-bottom:1px solid var(--bd)}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--mut);font-weight:500}
+tr.now td{background:var(--hi);font-weight:600}
+tr[data-s]{cursor:pointer}
+tr[data-s]:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.hoy{font-size:11px;color:var(--ac);font-weight:600;margin-left:6px}
+#hoyb{margin-top:8px;padding:6px 12px;font-size:13px}
+button{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer}
+.foot{font-size:12px;color:var(--mut);padding:4px 4px 16px}
+
+/* ---- dentro de Cotiza Kaibil: tono turquesa de UF HOY ---- */
+header h1{display:none}
+header{justify-content:flex-end;margin-bottom:8px}
+.card{border-top:3px solid var(--te)}
+.big{color:var(--dk)}
+.hoy{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>UF hoy</h1><span class="tag" id="src">Datos incluidos</span></header>
+
+  <section class="card">
+    <div class="lbl" id="dt"></div>
+    <div class="big" id="big">—</div>
+    <div id="dl" class="mut"></div>
+    <button type="button" id="hoyb" hidden>Volver a hoy</button>
+  </section>
+
+  <section class="card">
+    <h2>Conversor UF ⇄ pesos chilenos</h2>
+    <label for="d">Fecha</label>
+    <input type="date" id="d">
+    <label for="uf">Monto en UF</label>
+    <input id="uf" inputmode="decimal" autocomplete="off" value="1">
+    <label for="clp">Monto en pesos (CLP)</label>
+    <input id="clp" inputmode="decimal" autocomplete="off">
+    <p id="msg"></p>
+  </section>
+
+  <section class="card">
+    <h2>5 días antes y 5 días después de hoy</h2>
+    <p class="mut" style="font-size:13px;margin:-4px 0 8px">Toca una fecha para ver toda la calculadora con esa UF.</p>
+    <div class="scroll"><table id="tb"></table></div>
+  </section>
+
+  <p class="foot">Fuente: Banco Central de Chile y SII. La UF se reajusta día a día entre el 10 de un mes y el 9 del siguiente según el IPC del mes anterior. Sin conexión en vivo, se usan los valores incluidos (octubre de 2026 a enero de 2027) y los días intermedios se calculan con esa misma fórmula. Los valores posteriores al 9 de enero de 2027 (marcados con ≈) son estimaciones con la variación mensual reciente y no son oficiales; con conexión se reemplazan por los datos en vivo.</p>
+</main>
+
+<script>
+const TZ='America/Santiago';
+const A={"2026-09-09":40885.63,"2026-10-09":41130.94,"2026-11-09":41295.46,"2026-12-09":41501.94,"2027-01-09":41750.95};
+const X={"2026-11-17":41350.42,"2026-11-18":41357.30};
+let LIVE={},last='uf';
+/* Después del 9-ene-2027 no hay valor oficial: se estima con la variación mensual promedio de nov-2026 a ene-2027 */
+const AL='2027-01-09',EF=Math.pow(A[AL]/A['2026-11-09'],1/2),B={};
+(()=>{let p=A[AL];for(let m=2;m<=12;m++){p=Math.round(p*EF*100)/100;B['2027-'+String(m).padStart(2,'0')+'-09']=p}})();
+const est=s=>s>AL&&LIVE[s]==null&&X[s]==null;
+const pre=s=>est(s)?'≈ ':'';
+const $=id=>document.getElementById(id);
+const T=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const dn=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
+const ds=n=>new Date(n*864e5).toISOString().slice(0,10);
+const r2=x=>Math.round(x*100)/100;
+const fm=(x,d=2)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fl=(s,o)=>new Date(dn(s)*864e5).toLocaleDateString('es-CL',Object.assign({timeZone:'UTC'},o));
+
+function uf(s){
+  if(LIVE[s]!=null)return LIVE[s];
+  if(X[s]!=null)return X[s];
+  const AB=Object.assign({},A,B),k=Object.keys(AB).sort();
+  for(let i=0;i<k.length-1;i++){
+    const a=k[i],b=k[i+1];
+    if(s>=a&&s<=b)return r2(AB[a]*Math.pow(AB[b]/AB[a],(dn(s)-dn(a))/(dn(b)-dn(a))));
+  }
+  return null;
+}
+function pn(v){
+  v=v.replace(/[\s$]/g,'');
+  if(!v)return NaN;
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  return parseFloat(v);
+}
+function delta(v,p){
+  if(v==null||p==null)return null;
+  return r2(v-p);
+}
+let SD=null;
+const day=()=>SD||T();
+function render(){
+  const td=T(),t=day(),v=uf(t),p=uf(ds(dn(t)-1)),d=delta(v,p);
+  const long=fl(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('dt').textContent=long.charAt(0).toUpperCase()+long.slice(1);
+  $('big').textContent=v==null?'Sin dato':pre(t)+'$'+fm(v);
+  const ds_=d==null?'':(d>=0?'▲ $':'▼ $')+fm(Math.abs(d))+' respecto del día anterior';
+  $('dl').innerHTML=ds_;
+  $('dl').className=d==null?'mut':(d>=0?'up':'dn');
+  let rows='<tr><th>Fecha</th><th>UF</th><th>Var.</th></tr>';
+  $('hoyb').hidden=t===td;
+  for(let i=-5;i<=5;i++){
+    const s=ds(dn(td)+i),x=uf(s),y=delta(x,uf(ds(dn(s)-1)));
+    rows+='<tr data-s="'+s+'" tabindex="0" class="'+(s===t?'now':'')+'"><td>'+fl(s,{weekday:'short',day:'numeric',month:'short'})+(i===0?'<span class="hoy">hoy</span>':'')+'</td><td>'+(x==null?'—':pre(s)+'$'+fm(x))+'</td><td>'+(y==null?'—':(y>=0?'+':'−')+fm(Math.abs(y)))+'</td></tr>';
+  }
+  $('tb').innerHTML=rows;
+}
+function calc(w){
+  const s=$('d').value||T(),v=uf(s);
+  if(v==null){$('msg').textContent='Sin dato de UF para esa fecha en los valores incluidos.';return}
+  $('msg').textContent='1 UF '+(est(s)?'≈':'=')+' $'+fm(v)+' ('+fl(s,{day:'numeric',month:'long',year:'numeric'})+')'+(est(s)?' · valor estimado, aún no oficial':'');
+  if(w==='clp'){const c=pn($('clp').value);$('uf').value=isNaN(c)?'':fm(c/v)}
+  else{const u=pn($('uf').value);$('clp').value=isNaN(u)?'':fm(Math.round(u*v),0)}
+}
+function setSrc(t,on){$('src').textContent=t}
+async function live(){
+  try{
+    const c=new AbortController();setTimeout(()=>c.abort(),4000);
+    const r=await fetch('https://mindicador.cl/api/uf',{signal:c.signal});
+    const j=await r.json();
+    j.serie.forEach(p=>{LIVE[p.fecha.slice(0,10)]=p.valor});
+    setSrc('En vivo · Banco Central');
+  }catch(e){setSrc('Oficial hasta 9 ene 2027 · luego estimado')}
+  render();calc(last);
+}
+$('d').value=T();
+$('uf').addEventListener('input',()=>{last='uf';calc('uf')});
+$('clp').addEventListener('input',()=>{last='clp';calc('clp')});
+let ckQuiet=false;
+function ckPost(d){try{parent.postMessage({type:'ck-date',date:d},'*')}catch(e){}}
+function pickDay(s){SD=(s&&s!==T())?s:null;$('d').value=s||T();render();calc(last);if(!ckQuiet)ckPost(s||T())}
+$('d').addEventListener('change',()=>pickDay($('d').value));
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(r)pickDay(r.dataset.s)});
+$('tb').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest('tr[data-s]');if(r){e.preventDefault();pickDay(r.dataset.s)}});
+$('hoyb').addEventListener('click',()=>pickDay(T()));
+setInterval(render,60000);
+setSrc('Oficial hasta 9 ene 2027 · luego estimado');
+render();calc('uf');live();
+
+/* ---- puente con la app Cotiza Kaibil ---- */
+addEventListener('message',e=>{
+  if(e.source!==parent)return;const d=e.data;if(!d||d.type!=='ck-uf'||!d.date)return;
+  if(d.date!==day()){ckQuiet=true;try{pickDay(d.date)}finally{ckQuiet=false}}
+});
+try{parent.postMessage({type:'ck-ready'},'*')}catch(e){}
+</script>
+</body>
+</html>

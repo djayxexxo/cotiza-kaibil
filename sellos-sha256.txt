@@ -1,9 +1,13 @@
-Cotiza Kaibil - versión sellada el 19-12-2026 (jardín de flores / jardín cinerario aclarados)
+Cotiza Kaibil (UF HOY + COTIZADOR + CMV) - versión sellada el 26-12-2026
 Huellas SHA-256 de los archivos para GitHub. Si una huella no coincide, el archivo fue modificado.
 Para verificar: en Windows  certutil -hashfile index.html SHA256   |  en Mac/Linux  shasum -a 256 index.html
 
-8c5cb3c17097d8300d06342cbd0ab5f4591ddc5d45c630f4b183e452b0ff48f3  index.html
-2ac7d855bf148c28da4bda2c0e839e5a940860590433b4876845e9247f1eae25  manifest.json
-bcbcab672b8605989abb7bf1326ccfae3285f87653ad7bb9e98eb41d210fc003  sw.js
+d500c11d859adf3484ed37beca4dd33556eae10f7e780247aa9fff073a6db5c6  index.html
+7c4e8926251596e42e6eef8dce8baac8e1a171bcbe356f3e19cac581a2a324df  apps/ufhoy.html
+fed890c4e8d14de5972dc75d558175b732c218ff24c4a25978e3c33a0757a453  apps/cotizador.html
+d9773f89a49f1ef54bdf7ba12c3ad73ec1a10fa972b9d65f2c78ef4e925a9e40  apps/cmv.html
+ad6f488d08db2b2ab965c0a97e077602509e48121d0cd422fe7f681ad9cf8f0a  jspdf.umd.min.js
+7c56d4ac6d1fef6596e425cdf9f319816fe55f09011f0b4e67b8acfd315cf0d6  manifest.json
+ba98e9dead5a024f3a3cff492dd30b7a65d3ed49d8628a6d3ae06cc5bf8a4acc  sw.js
 ba2e4664adf7fc83603a2512147b520e80e492df2cf942dc3b70043a080e7821  icon-192.png
 248f1e9d1a747d76b88e261d53c1bafc7db8bc19d393964b1d62754d867a2c53  icon-512.png
