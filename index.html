@@ -33,17 +33,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 h1{font-size:28px;line-height:1.1;margin:4px 0 0;letter-spacing:.01em;text-wrap:balance}
 main{padding-block:16px 8px}
 .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
-.menu{display:grid;gap:12px}
-.btn{--c:var(--ac);display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:14px;min-height:104px;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-bottom:4px solid var(--c);border-radius:16px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hint{margin:12px 2px 0;font-size:12px;color:var(--mut)}
+.btn{--c:var(--ac);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:150px;min-width:0;padding:14px 14px 12px;background:var(--card);border:1px solid var(--bd);border-bottom:4px solid var(--c);border-radius:16px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{background:#e8eef5;box-shadow:0 6px 16px rgba(0,36,24,.10);transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
 .btn:focus-visible,.tab:focus-visible,.back:focus-visible{outline:3px solid var(--te);outline-offset:2px}
-.ic{width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center}
-.ic svg{width:34px;height:34px}
-.b-uf{--c:var(--te)}.b-cz{--c:var(--ac)}.b-cm{--c:var(--go)}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center}
+.ic svg{width:30px;height:30px}
+.btn .ex{position:absolute;top:12px;right:12px;width:18px;height:18px;color:var(--mut)}
+.btn .tx{min-width:0}
+.b-uf{--c:var(--te)}.b-cz{--c:var(--ac)}.b-cm{--c:var(--go)}.b-sp{--c:#405064}.b-ob{--c:#7a5c6e}.b-c3{--c:#3b5fa8}
 .b-cm .ic{color:var(--dk)}
-.btn strong{display:block;font-size:21px;letter-spacing:.03em;color:var(--dk)}
-.btn span.d{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.btn strong{display:block;font-size:17px;letter-spacing:.03em;color:var(--dk);overflow-wrap:anywhere}
+.btn span.d{display:block;font-size:12.5px;line-height:1.3;color:var(--mut);margin-top:3px}
 .chev{width:22px;height:22px;color:var(--mut)}
 .foot{font-size:12px;color:var(--mut);margin:18px 0 0;text-align:center}
 .ufbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--in);border-bottom:1px solid var(--bd);box-shadow:0 2px 8px rgba(0,36,24,.06)}
@@ -191,6 +194,10 @@ body.sec::before{background:var(--c)}
   <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
   <symbol id="i-ch" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-bk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-c3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="3.300"/><path d="M5.500 20c.600-3.600 3.100-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M3 12a9.500 9.500 0 0 1 2-5.800M21 12a9.500 9.500 0 0 0-2-5.800"/></g></symbol>
+  <symbol id="i-ex" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 16L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-ob" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5c2.2 2.6 2.2 4.2 0 5.5-2.2-1.300-2.200-2.900 0-5.500zM8.500 11h7v8.500h-7zM6.500 21.500h11"/></symbol>
+  <symbol id="i-sp" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 15.5L21 21"/></symbol>
   <symbol id="i-rs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
 </svg>
 <div id="scr">
@@ -242,6 +249,11 @@ const T={
   'cotizador':{n:'COTIZADOR',ic:'i-cz',d:'Cotiza productos nuevos de los 4 parques',cls:'b-cz',th:'t-cz',src:'apps/cotizador.html'},
   'cmv':{n:'CMV',ic:'i-cm',d:'Calculadora de upgrade entre parques',cls:'b-cm',th:'t-cm',src:'apps/cmv.html'}
 };
+const LINKS=[
+  {n:'SEPULTADOS',ic:'i-sp',cls:'b-sp',d:'Dónde está sepultada una persona',u:'https://parquedelrecuerdo.cl/busqueda/sepultados'},
+  {n:'OBITUARIO',ic:'i-ob',cls:'b-ob',d:'Avisos de fallecimiento',u:'https://parquedelrecuerdo.cl/busqueda/obituario'},
+  {n:'CLIENTE 360',ic:'i-c3',cls:'b-c3',d:'Productos que tiene el cliente',u:'https://portal-digital.losparques.cl/#/login'}
+];
 const ico=(id,c)=>'<svg'+(c?' class="'+c+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>';
 
 /* ---------- barra UF ---------- */
@@ -285,15 +297,17 @@ function listas(){
   return '<footer class="lp" aria-label="Listas de precios"><span>Listas de precios</span>'+LISTAS.map(([n,p,d])=>'<span>'+n+' · '+fd(d)+'</span>').join('')+'</footer>';
 }
 function homeHTML(){
+  const tile=(h,v,x)=>'<a class="btn '+v.cls+'" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="ic">'+ico(v.ic)+'</span>'+(x?ico('i-ex','ex'):'')+'<span class="tx"><strong>'+v.n+'</strong><span class="d">'+v.d+'</span></span></a>';
   return '<p class="lbl">Herramientas</p><div class="menu">'+
-  Object.entries(T).map(([k,v])=>'<a class="btn '+v.cls+''+'" href="#'+k+'"><span class="ic">'+ico(v.ic)+'</span><span><strong>'+v.n+'</strong><span class="d">'+v.d+'</span></span>'+ico('i-ch','chev')+'</a>').join('')+
-  '</div>'+listas()+'<p class="foot">Cotiza Kaibil · versión 1.0</p>';
+  Object.entries(T).map(([k,v])=>tile('#'+k,v,false)).join('')+
+  LINKS.map(v=>tile(v.u,v,true)).join('')+
+  '</div><p class="hint">Los accesos con <b>↗</b> abren el sitio oficial en otra pestaña del navegador.</p>'+listas()+'<p class="foot">Cotiza Kaibil · versión 1.0</p>';
 }
 function ensureFrame(k){
   if(FR[k])return;
   const f=document.createElement('iframe');
-  f.title=T[k].n;f.src=T[k].src;f.setAttribute('loading','eager');
-  f.addEventListener('load',()=>{try{f.contentWindow.postMessage({type:'ck-uf',date:G.date,value:ufv()},'*')}catch(e){}});
+  f.title=T[k].n;f.setAttribute('loading','eager');
+  f.src=T[k].src;f.addEventListener('load',()=>{try{f.contentWindow.postMessage({type:'ck-uf',date:G.date,value:ufv()},'*')}catch(e){}});
   $('frames').appendChild(f);FR[k]=f;
 }
 function render(){
@@ -302,7 +316,7 @@ function render(){
   $('scr').classList.toggle('sc',sec);
   $('hd').className='hd'+(sec?' c':'');
   $('hd').innerHTML=sec?
-    '<div class="in"><a class="back" href="#inicio">'+ico('i-bk')+'Inicio</a><h1>'+T[k].n+'</h1></div>':
+    '<div class="in"><a class="back" href="#inicio">'+ico('i-bk')+'Inicio</a><h1>'+T[k].n+'</h1>'+'</div>':
     '<div class="in"><div class="brand">Parque del Recuerdo</div><h1>Cotiza Kaibil</h1></div>';
   $('ufb_c').hidden=!(k==='cotizador'||k==='cmv');
   $('home').hidden=sec;$('frames').hidden=!sec;
