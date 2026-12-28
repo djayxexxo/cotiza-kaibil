@@ -72,6 +72,7 @@ main>.card:first-of-type>.two,#usrc,#hoy{display:none}
 #all{background:var(--dk);border-color:var(--dk);color:#fff}
 input:focus,select:focus{outline-color:var(--dk)}
 .alt.on{border-color:var(--dk)}
+.bad{border-color:var(--er)!important;background:#fdecec}
 
 .act{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700;font-size:16px;margin-top:14px;min-height:48px}
 .act:disabled{opacity:.45}
@@ -96,21 +97,10 @@ input:focus,select:focus{outline-color:var(--dk)}
   <div class="row"><span class="lb">Sector actual del cliente</span><input id="sc" autocomplete="off" autocapitalize="characters" placeholder="Ej: C36, F07, B12"><div id="scl"></div><div class="tag" id="scs" style="margin-top:4px"></div></div>
   <div class="row"><span class="lb">Valor hoy</span><div class="two"><input data-k="vh" id="vh" inputmode="decimal" placeholder="UF"><input data-c="vh" inputmode="decimal" placeholder="$ CLP"></div></div>
   <div class="row"><span class="lb">Cláusula</span><div class="two"><input data-k="cl" id="cl" inputmode="decimal" placeholder="UF"><input data-c="cl" inputmode="decimal" placeholder="$ CLP"></div></div>
-  <div class="row"><span class="lb">Pie</span><div class="two"><input data-k="pi" id="pi" inputmode="decimal" placeholder="UF"><input data-c="pi" inputmode="decimal" placeholder="$ CLP"></div></div>
-  <div class="row two">
+    <div class="row">
     <div><span class="lb">Parque actual</span><select id="pa"><option value="pav1">pav1</option><option value="pav2">pav2</option><option value="pph">pph</option><option value="pco">pco</option></select></div>
-    <div><span class="lb">Parque nuevo</span><select id="pn"><option value="pav1">pav1</option><option value="pav2">pav2</option><option value="pph">pph</option><option value="pco">pco</option></select></div>
   </div>
   <div class="mut" id="rule" style="font-size:13px;margin-top:8px"></div>
-</div>
-
-<div class="card">
-  <div><span class="lb">Plusvalía</span><div class="two"><div class="out" id="pl_u">—</div><div class="out" id="pl_c">—</div></div></div>
-  <div class="row"><span class="lb">Valor pizarra</span><div class="two"><div class="out" id="pz_u">—</div><div class="out" id="pz_c">—</div></div></div>
-  <div class="row"><span class="lb">Producto nuevo</span></div>
-  <div class="out" id="prod">—</div>
-  <div id="alts"></div>
-  <button type="button" id="all">Ver todas las opciones</button>
 </div>
 
 <div class="card">
@@ -120,12 +110,25 @@ input:focus,select:focus{outline-color:var(--dk)}
 </div>
 
 <div class="card">
+  <span class="lb" style="margin-top:0">Producto nuevo</span>
+  <div style="margin-bottom:8px"><span class="lb">Parque nuevo</span><select id="pn"><option value="pav1">pav1</option><option value="pav2">pav2</option><option value="pph">pph</option><option value="pco">pco</option></select></div>  <div class="out" id="prod">—</div>
+  <div id="alts"></div>
+  <button type="button" id="all" hidden>Ver todas las opciones</button>
+</div>
+
+<div class="card">
+  <div><span class="lb">Plusvalía</span><div class="two"><div class="out" id="pl_u">—</div><div class="out" id="pl_c">—</div></div></div>
+  <div class="row"><span class="lb">Valor pizarra</span><div class="two"><div class="out" id="pz_u">—</div><div class="out" id="pz_c">—</div></div></div>
+</div>
+
+<div class="card">
   <span class="lb" style="margin-top:0">Forma de pago</span>
   <select id="fp"><option value="cr">Crédito con factor (hasta 120 cuotas)</option><option value="ct">12 cuotas precio contado</option></select>
   <div class="two" style="margin-top:10px">
     <div><span class="lb" style="margin-top:0">Descuento (%)</span><input id="dsc" inputmode="decimal" placeholder="0"></div>
     <div><span class="lb" style="margin-top:0">Cantidad de cuotas</span><input id="nc" inputmode="numeric" value="120"></div>
   </div>
+  <div class="row"><span class="lb">Pie</span><div class="two"><input data-k="pi" id="pi" inputmode="decimal" placeholder="UF"><input data-c="pi" inputmode="decimal" placeholder="$ CLP"></div><div class="warn" id="pzw" hidden></div></div>
   <span class="lb">Factor</span><div class="out" id="fa">—</div>
   <div class="res">
     <div class="rw rh"><span></span><span>UF</span><span>Pesos</span></div>
@@ -145,9 +148,8 @@ input:focus,select:focus{outline-color:var(--dk)}
 
 <div id="ov" hidden>
   <div class="sheet">
-    <div class="sh"><b>Opciones de producto nuevo</b><button type="button" id="cx">Cerrar</button></div>
-    <details><summary id="s1">Cambio a cremación</summary><div id="l1"></div></details>
-    <details><summary id="s2">Cambio a sepultura</summary><div id="l2"></div></details>
+    <div class="sh"><b id="ovt">Opciones de producto nuevo</b><button type="button" id="cx">Cerrar</button></div>
+    <div id="ovl"></div>
   </div>
 </div>
 
@@ -472,6 +474,8 @@ function setDate(){
 $('ud').value=today;$('ud').max=today;$('ud').min=AF;
 
 /* estado */
+let LP=null;
+let GR={ce:[],se:[],fu:[]},GO={ce:false,se:false,fu:false},GOsig='';
 let sel=0,pick=null,pickSig='',lastCand=[],lastSig='',MC=[],BO=[];
 const big=p=>p==='pav1';
 function bestFor(k,va,vh,pa,fall){
@@ -525,18 +529,25 @@ function calc(){
     P[pnw].forEach(x=>mods.forEach(m=>{if(x.p[m]>0&&x.p[m]>=t-1e-9)cand.push({s:x.s,d:x.d,pr:x.p[m],m:M[m],ma:x.ma})}));
     cand.sort((a,b)=>a.pr-b.pr||a.m.localeCompare(b.m));
     lastCand=cand;lastSig=pnw+'|'+fall+'|'+t;
-    const ce=cand.filter(x=>CE.test(x.d)).slice(0,3),se=cand.filter(x=>!CE.test(x.d)).slice(0,3);
-    const H=h=>'<div class="lb" style="margin-top:10px">'+h+'</div>';
+    const ce=cand.filter(x=>CE.test(x.d)),rs=cand.filter(x=>!CE.test(x.d)),fu=rs.filter(x=>/familia unida/i.test(x.d)),se=rs.filter(x=>!/familia unida/i.test(x.d));
     const K=x=>x.s+'|'+x.d+'|'+x.m+'|'+x.pr;
-    alts=ce.concat(se);
+    GR={ce,se,fu};
     if(pickSig!==lastSig)pick=null;
-    if(sel>=alts.length)sel=0;
+    if(GOsig!==lastSig){GOsig=lastSig;GO={ce:false,se:false,fu:false}}
     const pk=pick&&cand.find(x=>K(x)===K(pick));
-    prod=pk||alts[sel]||null;
-    if(prod){$('prod').innerHTML='<span class="big">'+U(prod.pr)+' · '+prod.m+'</span><br><span style="font-size:14px;font-weight:500">'+pnw+' · sector '+W(prod.s)+' · '+prod.d+'<br>Modalidad '+prod.m+' · Objetivo: '+U(t)+'<br>Mantención anual: '+U(prod.ma)+' ('+C(prod.ma*U_)+')</span>'}
+    prod=pk||ce[0]||rs[0]||null;
+    if(prod){$('prod').innerHTML='<span class="big">'+U(prod.pr)+' \u00b7 '+prod.m+'</span><br><span style="font-size:14px;font-weight:500">'+pnw+' \u00b7 sector '+W(prod.s)+' \u00b7 '+prod.d+'<br>Modalidad '+prod.m+' \u00b7 Objetivo: '+U(t)+'<br>Mantención anual: '+U(prod.ma)+' ('+C(prod.ma*U_)+')</span>'}
     else $('prod').innerHTML='<span class="er">No hay productos sobre '+U(t)+' en '+pnw+'</span>';
-    $('alts').innerHTML=alts.length>1?alts.map((x,i)=>(i===0&&ce.length?H('Descansos de cenizas (prioridad)'):'')+(i===ce.length&&se.length?H('Sepulturas y familia unida (secundarias)'):'')+'<div class="alt'+(prod&&K(x)===K(prod)?' on':'')+'" data-i="'+i+'"><b>'+U(x.pr)+' · '+x.m+'</b> · '+W(x.s)+' · '+x.d+' · Mant. anual '+U(x.ma)+VCF(x)+'</div>').join(''):'';
+    const NM={ce:'Descansos de cenizas',se:'Sepulturas',fu:'Familia unida'};
+    $('alts').innerHTML=['ce','se','fu'].map(g=>{
+      const arr=GR[g];if(!arr.length)return'';const rest=arr.length-1;
+      const item=(x,i,tg)=>{const body='<b>'+U(x.pr)+' \u00b7 '+x.m+'</b> \u00b7 '+W(x.s)+' \u00b7 '+x.d+' \u00b7 Mant. anual '+U(x.ma)+(i===0?'<br><span class="mut">La más cercana al objetivo \u00b7 +'+fm(x.pr-t)+' UF</span>':'')+VCF(x);
+        return'<div class="alt'+(prod&&K(x)===K(prod)?' on':'')+(tg?' hasTg':'')+'" data-g="'+g+'" data-i="'+i+'">'+(tg?'<div class="bt">'+body+'</div>'+tg:body)+'</div>'};
+      const tg=rest?'<button type="button" class="tg" data-t="'+g+'" aria-haspopup="dialog" aria-label="Ver las '+arr.length+' opciones de '+NM[g].toLowerCase()+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="nb">+'+rest+'</span></button>':'';
+      return'<div class="lb" style="margin-top:10px">'+NM[g]+'</div>'+item(arr[0],0,tg);
+    }).join('');
   }else{$('prod').textContent=same?'Ingresa el valor hoy':'Ingresa el contrato anterior';$('alts').innerHTML=''}
+  LP=prod;
   CKP=prod?{pk:pnw,s:W(prod.s),d:prod.d,m:prod.m}:null;
   $('all').disabled=!lastCand.length;
   renderBO(va,vh,pa,fall,prod,pnw,U_,cl,pi,pl);
@@ -547,6 +558,9 @@ function calc(){
   const q=(k,v)=>{if(isNaN(v)){$(k+'_u').textContent='—';$(k+'_c').textContent='—';return}const r=Math.round(v*100)/100;$(k+'_u').textContent=fm(r,2)+' UF';$(k+'_c').textContent=C(r*U_)};
   const pz=(hasP&&!isNaN(va))?ctr-va:NaN;
   $('pz_u').textContent=isNaN(pz)?'—':U(pz);$('pz_c').textContent=isNaN(pz)?'—':C(pz*U_);
+  const pzBad=!isNaN(pz)&&pz>300&&!(pi>3.3+1e-9);
+  $('pi').classList.toggle('bad',pzBad);document.querySelector('[data-c=pi]').classList.toggle('bad',pzBad);
+  $('pzw').hidden=!pzBad;$('pzw').textContent=pzBad?'El valor pizarra supera 300 UF ('+U(pz)+'): el pie debe ser mayor a 3,3 UF.':'';
   q('q_pr',pc);q('q_ds',dsc);q('q_ct',ctr);$('q_dsr').hidden=$('q_ctr').hidden=!(hasP&&m.d>0);$('q_ds_l').textContent='Descuento ('+fm(m.d,m.d%1?2:0)+'%)';q('q_fv',hasP?fav:NaN);q('q_pi',hasP?pi:NaN);q('sa',sa);
   $('q_fv_n').textContent=hasP?(same?'Cláusula + plusvalía':'Solo cláusula (sin plusvalía)'):'';
   $('qw').hidden=!neg;$('qw').textContent=neg?'El saldo a favor y el pie superan el valor del contrato. Revisa la cláusula y el pie.':'';
@@ -555,6 +569,14 @@ function calc(){
   const mt=(prod&&prod.ma>0)?prod.ma:NaN;
   $('q_mt').hidden=isNaN(mt);q('q_mt',mt);
   ckSync();
+}
+const NMG={ce:'descansos de cenizas',se:'sepulturas',fu:'familia unida'};
+function openG(g){
+  const arr=GR[g],kk=x=>x.s+'|'+x.d+'|'+x.m+'|'+x.pr,tt=+lastSig.split('|')[2];
+  $('ovt').textContent='Opciones de '+NMG[g]+' ('+arr.length+')';
+  $('ovl').innerHTML=arr.map((x,i)=>'<div class="alt'+(LP&&kk(x)===kk(LP)?' on':'')+'" data-g="'+g+'" data-i="'+i+'"><b>'+U(x.pr)+' \u00b7 '+x.m+'</b> \u00b7 '+W(x.s)+' \u00b7 '+x.d+' \u00b7 Mant. anual '+U(x.ma)+(i===0?'<br><span class="mut">La más cercana al objetivo \u00b7 +'+fm(x.pr-tt)+' UF</span>':'')+VCF(x)+'</div>').join('');
+  $('ov').hidden=false;
+  const on=$('ovl').querySelector('.on');if(on)on.scrollIntoView({block:'center'});
 }
 function openAll(){
   const c1=lastCand.filter(x=>CE.test(x.d)),c2=lastCand.filter(x=>!CE.test(x.d));
@@ -572,7 +594,7 @@ $('ufv').addEventListener('input',()=>{syncC();calc()});
 $('dsc').addEventListener('input',calc);
 let nPrev='120';
 $('fp').addEventListener('change',()=>{const ct=$('fp').value==='ct',nc=$('nc');if(ct){nPrev=nc.value||'120';nc.value='12'}else nc.value=nPrev;nc.disabled=ct;calc()});
-$('alts').addEventListener('click',e=>{const a=e.target.closest('.alt');if(a){sel=+a.dataset.i;pick=null;calc()}});
+$('alts').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){openG(t.dataset.t);return}const a=e.target.closest('.alt');if(a){pick=GR[a.dataset.g][+a.dataset.i];pickSig=lastSig;calc()}});
 $('bo').addEventListener('click',e=>{
   if(e.target.closest('.tg')){boOpen=!boOpen;calc();return}
   const a=e.target.closest('.alt[data-p]');if(!a)return;
@@ -625,7 +647,7 @@ $('cx').addEventListener('click',()=>{$('ov').hidden=true});
 $('ov').addEventListener('click',e=>{
   if(e.target===$('ov')){$('ov').hidden=true;return}
   const a=e.target.closest('.alt');
-  if(a){pick=MC[+a.dataset.g][+a.dataset.i];pickSig=lastSig;$('ov').hidden=true;calc()}
+  if(a){pick=GR[a.dataset.g][+a.dataset.i];pickSig=lastSig;$('ov').hidden=true;calc()}
 });
 setDate();
 
