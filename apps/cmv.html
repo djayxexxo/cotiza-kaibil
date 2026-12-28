@@ -474,7 +474,8 @@ function setDate(){
 $('ud').value=today;$('ud').max=today;$('ud').min=AF;
 
 /* estado */
-let LP=null;
+let LP=null,PIA=null,AG=false;
+function syncPie(){const v=pn($('pi').value);document.querySelector('[data-c=pi]').value=isNaN(v)?'':fm(Math.round(v*uf()),0)}
 let GR={ce:[],se:[],fu:[]},GO={ce:false,se:false,fu:false},GOsig='';
 let sel=0,pick=null,pickSig='',lastCand=[],lastSig='',MC=[],BO=[];
 const big=p=>p==='pav1';
@@ -558,9 +559,14 @@ function calc(){
   const q=(k,v)=>{if(isNaN(v)){$(k+'_u').textContent='—';$(k+'_c').textContent='—';return}const r=Math.round(v*100)/100;$(k+'_u').textContent=fm(r,2)+' UF';$(k+'_c').textContent=C(r*U_)};
   const pz=(hasP&&!isNaN(va))?ctr-va:NaN;
   $('pz_u').textContent=isNaN(pz)?'—':U(pz);$('pz_c').textContent=isNaN(pz)?'—':C(pz*U_);
-  const pzBad=!isNaN(pz)&&pz>300&&!(pi>3.3+1e-9);
+  const minPie=(hasP&&!isNaN(pz)&&pz>300)?Math.ceil(pc*0.033*100-1e-9)/100:NaN,need=!isNaN(minPie),cur=$('pi').value;
+  if(!AG){
+    if(need&&(cur===''||cur===PIA)&&cur!==fm(minPie)){AG=true;$('pi').value=fm(minPie);PIA=$('pi').value;syncPie();try{calc()}finally{AG=false}return}
+    if(!need&&PIA!==null&&cur===PIA){AG=true;$('pi').value='';PIA=null;syncPie();try{calc()}finally{AG=false}return}
+  }
+  const pzBad=need&&pi<minPie-1e-9;
   $('pi').classList.toggle('bad',pzBad);document.querySelector('[data-c=pi]').classList.toggle('bad',pzBad);
-  $('pzw').hidden=!pzBad;$('pzw').textContent=pzBad?'El valor pizarra supera 300 UF ('+U(pz)+'): el pie debe ser mayor a 3,3 UF.':'';
+  $('pzw').hidden=!pzBad;$('pzw').textContent=pzBad?'El valor pizarra supera 300 UF ('+U(pz)+'): el pie debe ser al menos el 3,3% del producto nuevo ('+U(minPie)+').':'';
   q('q_pr',pc);q('q_ds',dsc);q('q_ct',ctr);$('q_dsr').hidden=$('q_ctr').hidden=!(hasP&&m.d>0);$('q_ds_l').textContent='Descuento ('+fm(m.d,m.d%1?2:0)+'%)';q('q_fv',hasP?fav:NaN);q('q_pi',hasP?pi:NaN);q('sa',sa);
   $('q_fv_n').textContent=hasP?(same?'Cláusula + plusvalía':'Solo cláusula (sin plusvalía)'):'';
   $('qw').hidden=!neg;$('qw').textContent=neg?'El saldo a favor y el pie superan el valor del contrato. Revisa la cláusula y el pie.':'';
