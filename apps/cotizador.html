@@ -506,6 +506,17 @@ function ckSync(){const b=$('ckq');if(b)b.disabled=!ckRows().some(r=>r.hl)}
       feat:[['Producto',tp],['Capacidad',cp],['Sector',sc],['Parque',ckN(pk)],['Modalidad',md]]}})();
     post({type:'ck-quote',name:'Cotizador',prod:m.prod,title:m.title,sub:m.sub,feat:m.feat,rows});
   });
+  addEventListener('message',e=>{
+    if(e.source!==parent)return;const d=e.data;if(!d||d.type!=='ck-sel'||!d.sel)return;
+    const s=d.sel,r=R.find(r=>r.k===s.k&&r.x.s===s.s&&r.x.d===s.d);if(!r)return;
+    const pick=(id,v)=>{const i=A[id].indexOf(v);if(i>=0)$(id).value=String(i)};
+    $('pk').value=r.k;onPk();pick('tp',r.t);onTp();pick('cp',r.cap);onCp();pick('sc',r.sec);onSc();
+    $('md').value=s.md==='VT'&&r.x.p[1]>0?'VT':'NI';
+    $('dsc').value='';
+    $('fp').value=s.fp==='ct'?'ct':'cr';$('fp').dispatchEvent(new Event('change'));
+    if(s.fp!=='ct'&&s.n>=1&&s.n<=120){$('nc').value=String(Math.round(s.n))}
+    $('pie_u').value=s.pie>0?fm(s.pie):'';syncPie();calc();
+  });
   ckSync();post({type:'ck-ready'});
 })();
 </script>
