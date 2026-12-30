@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CMV CALCULADORA</title>
+<style>
+:root{--onac:#fff;--bg:#f0f4f8;--card:#fff;--tx:#405064;--mut:#6b7a8c;--ac:#007054;--bd:#d9e1ea;--ok:#007054;--er:#d63a3a;--hi:#e0f0ea;--go:#e8a418;--te:#009cb0;--dk:#002418;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:600px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:0 0 12px;padding:14px;background:#007054;color:#fff;border-radius:14px;border-bottom:4px solid var(--go)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{margin-top:10px}
+.row>label,.lb{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>*{min-width:0}
+.alt,.out,.card,summary{overflow-wrap:anywhere;word-break:break-word}
+input,select{width:100%;min-height:46px;padding:11px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input:focus,select:focus{outline:2px solid var(--ac)}
+.out{padding:11px;border-radius:10px;background:var(--hi);font-size:17px;font-weight:600;min-height:46px}
+.out.s{font-size:14px;font-weight:500}
+.big{font-size:22px}
+.ok{color:var(--ok)}.er{color:var(--er)}.mut{color:var(--mut)}
+.alt{padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin-top:6px;font-size:14px;cursor:pointer}
+.alt.on{border-color:var(--ac);background:var(--hi)}
+.alt b{font-size:15px}
+.res{border:2px solid var(--ac);border-radius:12px;padding:4px 10px;margin-top:14px}
+.rw{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.rw[hidden]{display:none}
+.rw>span{text-align:right;min-width:0}
+.rw>b{font-weight:600;min-width:0}
+.rw small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.rw.rh{font-size:12px;color:var(--mut);padding:6px 0}
+.rw.hl{background:var(--ac);color:var(--onac);border-radius:10px;padding:12px 8px;font-weight:700;border-bottom:0;margin:8px -4px}
+.rw.hl small{color:inherit}
+.rw.last{border-bottom:0}
+.warn{color:var(--er);font-size:13px;font-weight:600;margin-top:8px}
+.alt.hasTg{display:flex;align-items:center;gap:12px}.bt{flex:1;min-width:0}.vcl{font-weight:600}
+.tg{position:relative;flex:none;width:40px;height:40px;padding:0;border:1.5px solid var(--ac);border-radius:50%;background:transparent;color:var(--ac);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.tg:hover,.tg[aria-expanded=true]{background:var(--ac);color:var(--onac)}
+.tg svg{width:18px;height:18px;transition:transform .25s}.tg[aria-expanded=true] svg{transform:rotate(180deg)}
+.tg .nb{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--go);color:var(--dk);font-size:11px;font-weight:700;line-height:20px;text-align:center}
+@media (prefers-reduced-motion:reduce){.tg,.tg svg{transition:none}}
+.best{display:inline-block;font-size:11px;font-weight:700;color:var(--dk);background:var(--go);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.alt.na{cursor:default;color:var(--mut)}
+.foot{font-size:12px;color:var(--mut);padding:2px 4px 18px}
+.tag{font-size:12px;color:var(--mut)}
+button{margin-top:10px;width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+#all{background:var(--te);border-color:var(--te);color:#fff;font-weight:600}
+#hoy{width:auto;margin-top:8px;padding:7px 12px;font-size:13px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
+#ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:600px;max-height:85%;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.sh button{width:auto;margin:0;padding:8px 12px}
+details{margin-top:8px}
+summary{padding:12px;border:1px solid var(--bd);border-radius:10px;font-weight:600;cursor:pointer}
+
+/* ---- dentro de Cotiza Kaibil: tonos amarillo y negro de CMV ---- */
+:root{color-scheme:light;--ac:#e8a418;--onac:#002418;--hi:#fcefcf}
+h1{display:none}
+main>.card:first-of-type>.two,#usrc,#hoy{display:none}
+.card{border-top:3px solid var(--go)}
+.res{border-color:var(--dk)}
+.tg{color:var(--dk);border-color:var(--go)}
+.tg:hover,.tg[aria-expanded=true]{background:var(--go);color:var(--dk)}
+.tg .nb{box-shadow:0 0 0 2px var(--card)}
+#all{background:var(--dk);border-color:var(--dk);color:#fff}
+input:focus,select:focus{outline-color:var(--dk)}
+.alt.on{border-color:var(--dk)}
+.bad{border-color:var(--er)!important;background:#fdecec}
+
+.act{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700;font-size:16px;margin-top:14px;min-height:48px}
+.act:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<h1>CMV CALCULADORA</h1>
+
+<div class="card">
+  <div class="two">
+    <div><span class="lb">Fecha de la UF</span><input type="date" id="ud"></div>
+    <div><span class="lb">UF del día</span><input id="ufv" inputmode="decimal"></div>
+  </div>
+  <div class="tag" id="usrc" style="margin-top:6px"></div>
+  <button type="button" id="hoy">Volver a hoy</button>
+  <div class="row"><span class="lb">Tipo de producto</span><select id="fl"><option value="0">Sin fallecidos</option><option value="1">Con fallecidos</option></select></div>
+</div>
+
+<div class="card">
+  <div class="row"><span class="lb">Contrato Anterior</span><div class="two"><input data-k="va" id="va" inputmode="decimal" placeholder="UF"><input data-c="va" inputmode="decimal" placeholder="$ CLP"></div></div>
+  <div class="row"><span class="lb">Sector actual del cliente</span><input id="sc" autocomplete="off" autocapitalize="characters" placeholder="Ej: C36, F07, B12"><div id="scl"></div><div class="tag" id="scs" style="margin-top:4px"></div></div>
+  <div class="row"><span class="lb">Valor hoy</span><div class="two"><input data-k="vh" id="vh" inputmode="decimal" placeholder="UF"><input data-c="vh" inputmode="decimal" placeholder="$ CLP"></div></div>
+  <div class="row"><span class="lb">Cláusula</span><div class="two"><input data-k="cl" id="cl" inputmode="decimal" placeholder="UF"><input data-c="cl" inputmode="decimal" placeholder="$ CLP"></div></div>
+    <div class="row">
+    <div><span class="lb">Parque actual</span><select id="pa"><option value="pav1">pav1</option><option value="pav2">pav2</option><option value="pph">pph</option><option value="pco">pco</option></select></div>
+  </div>
+  <div class="mut" id="rule" style="font-size:13px;margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <span class="lb">Opción más óptima en los 4 parques</span>
+  <div class="tag" style="margin-bottom:2px">La más cercana hacia arriba al objetivo de cada parque (prioridad a descansos de cenizas). Toca una para usarla como producto nuevo.</div>
+  <div id="bo"><div class="mut" style="padding:8px 0">—</div></div>
+</div>
+
+<div class="card">
+  <span class="lb" style="margin-top:0">Producto nuevo</span>
+  <div style="margin-bottom:8px"><span class="lb">Parque nuevo</span><select id="pn"><option value="pav1">pav1</option><option value="pav2">pav2</option><option value="pph">pph</option><option value="pco">pco</option></select></div>  <div class="out" id="prod">—</div>
+  <div id="alts"></div>
+  <button type="button" id="all" hidden>Ver todas las opciones</button>
+</div>
+
+<div class="card">
+  <div><span class="lb">Plusvalía</span><div class="two"><div class="out" id="pl_u">—</div><div class="out" id="pl_c">—</div></div></div>
+  <div class="row"><span class="lb">Valor pizarra</span><div class="two"><div class="out" id="pz_u">—</div><div class="out" id="pz_c">—</div></div></div>
+</div>
+
+<div class="card">
+  <span class="lb" style="margin-top:0">Forma de pago</span>
+  <select id="fp"><option value="cr">Crédito con factor (hasta 120 cuotas)</option><option value="ct">12 cuotas precio contado</option></select>
+  <div class="two" style="margin-top:10px">
+    <div><span class="lb" style="margin-top:0">Descuento (%)</span><input id="dsc" inputmode="decimal" placeholder="0"></div>
+    <div><span class="lb" style="margin-top:0">Cantidad de cuotas</span><input id="nc" inputmode="numeric" value="120"></div>
+  </div>
+  <div class="row"><span class="lb">Pie</span><div class="two"><input data-k="pi" id="pi" inputmode="decimal" placeholder="UF"><input data-c="pi" inputmode="decimal" placeholder="$ CLP"></div><div class="warn" id="pzw" hidden></div></div>
+  <span class="lb">Factor</span><div class="out" id="fa">—</div>
+  <div class="res">
+    <div class="rw rh"><span></span><span>UF</span><span>Pesos</span></div>
+    <div class="rw"><b>Valor producto nuevo</b><span id="q_pr_u">—</span><span id="q_pr_c">—</span></div>
+    <div class="rw" id="q_dsr" hidden><b id="q_ds_l">Descuento</b><span id="q_ds_u">—</span><span id="q_ds_c">—</span></div>
+    <div class="rw" id="q_ctr" hidden><b>Valor contrato</b><span id="q_ct_u">—</span><span id="q_ct_c">—</span></div>
+    <div class="rw"><b>Saldo a favor<small id="q_fv_n"></small></b><span id="q_fv_u">—</span><span id="q_fv_c">—</span></div>
+    <div class="rw"><b>Pie</b><span id="q_pi_u">—</span><span id="q_pi_c">—</span></div>
+    <div class="rw"><b>Saldo a financiar</b><span id="sa_u">—</span><span id="sa_c">—</span></div>
+    <div class="rw"><b>Tasa de interés anual</b><span id="q_ta" style="grid-column:2/4">5,40%</span></div>
+    <div class="rw hl"><b id="vc_l">Valor cuota</b><span id="vc_u">—</span><span id="vc_c">—</span></div>
+    <div class="rw last" id="q_mt" hidden><b>Valor cuota mantención</b><span id="q_mt_u">—</span><span id="q_mt_c">—</span></div>
+    <div class="warn" id="qw" hidden></div>
+  </div>
+  <button type="button" class="act" id="ckq" disabled>Generar cotización PDF</button>
+</div>
+
+<div id="ov" hidden>
+  <div class="sheet">
+    <div class="sh"><b id="ovt">Opciones de producto nuevo</b><button type="button" id="cx">Cerrar</button></div>
+    <div id="ovl"></div>
+  </div>
+</div>
+
+<p class="foot">Listas de precios: PCO (08-08-2025), PPH (vigencia 29-07-2026), PAV2 (13-08-2026), PAV (06-08-2025). Incluye todos los productos de las listas. «Opción más óptima»: de cada parque, el producto más cercano hacia arriba a su objetivo, con prioridad a descansos de cenizas. La disponibilidad se valida en Cotiza Ventas. Factores de la tabla de créditos en UF (tasa anual 5,40%). La mantención anual es la columna «Anual» de cada lista, en UF. UF: valores oficiales (SII) del 9 de septiembre de 2026 al 9 de enero de 2027; los días intermedios se calculan con la fórmula de reajuste. Fuera de ese rango, escribe la UF a mano.</p>
+</main>
+
+<script>
+const D={
+pav1:`#Sepultura 8-20
+F7|4301|3311|16.58
+F57·F21·F18·F08|3585|2530|16.58
+F11·F13·F14·F17·F23·F24·F30·F40·F42|2938|2057|16.58
+L9|3549|2484|16.58
+L7|3226|2258|16.58
+L8|2688|1882|16.58
+A5·A6·A11|2918|2042|14.24
+A12·A15|2027|1419|14.24
+S2|1682|1177|12.94
+S6|1542|1079|12.94
+B25|1188|831|11.65
+Sectores B|994|696|11.65
+B40|828|580|11.65
+#Sepultura 6-6
+L8|1904|1333|12.94
+A12·A15|1486|1040|10.36
+S6|1111|778|9.06
+B01·C01|1080|756|7.77
+Sectores B|776|544|7.77
+B40|646|452|7.77
+C04·C05·C07·C14·C15·C38·C18|610|427|5.83
+C12·C20·C22·C24·C26·C30|554|388|5.83
+C32|462|323|5.83
+#Sepultura 3-3
+L7|1600|1120|7.02
+L8|1334|933|7.02
+A15|1008|706|5.71
+S6|762|534|5.06
+B01·C01|720|504|4.40
+S4|693|485|5.06
+Sectores B|523|366|4.40
+I1·I2·I3|436|305|3.24
+I04|396|277|3.24
+Sectores D (solo NI)|330|0|3.24
+C36|513|359|3.24
+C02·C03·C08·C10·C20·C22·C24·C26·C28·C30|396|277|3.24
+C04·C05·C06·C07·C11·C12·C13·C14·C15·C16·C17·C18·C38|436|305|3.24
+C32|330|231|3.24
+#Familia unida 8-20
+A02|2109|1500|14.23
+S05|1567|1101|12.94
+B27|1027|723|11.66
+#Familia unida 6-8
+A02|1568|1122|10.36
+S07|1106|775|8.83
+B26|700|491|7.77
+#Familia unida 3-4
+A02|1090|788|5.71
+S07|738|518|4.93
+B26|468|329|4.40
+C34|454|318|3.24
+I04B|386|297|3.23
+#Familia unida 3-5
+I04A|438|337|3.23
+#Descanso de ceniza · Jardín familiar
+JDF9 (8 anf + 5 cin)|1283|858|3.78
+#Descanso de ceniza · Jardín cinerario
+JB25 (4 anf + 4 cin)|630|484|1.63
+JB25 (4 anf + 2 cin)|425|322|1.63
+JD04 Los Robles (4 anf + 2 cin)|293|214|1.29
+JD03 Los Robles (3 anf + 2 cin)|248|182|1.29
+JD02 Los Robles (2 anf + 2 cin)|201|149|1.29
+JD01 Los Robles (2 anf + 1 cin)|149|112|1.29
+#Descanso de ceniza · Jardín de flores
+RA1 (4 anf + 2 cin)|300|242|0
+RA2 (4 anf + 4 cin)|406|332|0
+RC1 (4 anf + 2 cin)|214|206|0
+RC2 (4 anf + 4 cin)|307|284|0
+RD5 (4 anf + 2 cin)|246|219|0
+RD6 (4 anf + 4 cin)|354|316|0
+#Descanso de ceniza · Jardín columbario
+JC18 (4 anf + 2 cin)|379|290|1.69
+JC18 (2 anf + 2 cin)|231|186|1.69
+#Descanso de ceniza · Columbario
+EL01·EL03 (2 anf + 2 cin)|221|202|0
+EL01 (3 anf + 2 cin)|270|247|0
+EL01·EL03 (4 anf + 2 cin)|320|292|0
+#Descanso de ceniza · Columbario vidriado
+EV01 12x18 (1 anf + 1 cin)|288|262|0
+EV01 (1 anf + 1 cin)|214|196|0
+EV02 12x18 ALT (1 anf + 1 cin)|288|262|0
+EV02 ALT (1 anf + 1 cin)|214|196|0
+EV02 12x18 (1 anf + 1 cin)|254|232|0
+EV03 ALT (1 anf + 1 cin)|214|196|0
+EV04 ALT (1 anf)|200|182|0
+EV04 (1 anf)|176|160|0
+EV04 12x18 (1 anf)|240|218|0
+EV04 12x18 ALT (1 anf)|274|248|0
+EV01 ALT·EV02 ALT·EV03 ALT (2 anf + 1 cin)|347|317|0
+EV01 24x24·EV02 24x24·EV03 24x24 (2 anf + 1 cin)|800|727|0
+EV03 CURVO (2 anf + 1 cin)|360|329|0
+EV03 ALT-CURVO (2 anf + 1 cin)|410|374|0
+EV04 CURVO (2 anf)|346|315|0
+EV04 ALT (2 anf)|332|302|0
+EV04 ALT-CURVO (2 anf)|396|360|0
+EV04 (2 anf)|291|265|0
+EV04 24x24 (2 anf)|786|713|0
+#Descanso de ceniza · Jardín col-mausoleo
+JD08 (8 anf + 4 cin)|525|412|1.26
+JD8B (8 anf + 5 cin)|558|445|1.26
+JA2 (8 anf + 4 cin)|491|388|2.52
+JS06 (8 anf + 5 cin)|761|559|2.52
+#Descanso de ceniza · Mausoleo
+MR02 (1 anf + 1 cin)|81|0|0
+#Descanso de ceniza · Columbario circular
+CD6 niv 2-3-4 (2 anf + 2 cin)|239|181|0
+CD6 niv 1-5-6 (2 anf + 2 cin)|248|244|0
+CD3 niv 2-3-4 (2 anf + 1 cin)|215|209|0
+CD3 niv 1-5-6 (2 anf + 1 cin)|188|132|0
+CD2 niv 2-3-4 (2 anf + 2 cin)|180|135|0
+CD2 niv 1-5-6 (2 anf + 2 cin)|178|135|0
+CD1 niv 2-3-4 (2 anf + 1 cin)|152|107|0
+CD1 niv 1-5-6 (2 anf + 1 cin)|145|102|0`,
+pav2:`#Sepultura 8-20
+F50·F58|1771|1240|16.82
+F2|2400|1680|16.82
+S1·S2|1000|700|12.94
+B50·B55·B54|737|516|11.66
+B58|614|430|11.66
+#Sepultura 6-6
+B50·B54·B55|532|372|7.77
+B58|443|310|7.77
+C53|515|360|7.06
+C52|496|347|7.06
+C55|413|289|7.06
+D51|485|340|6.35
+D52·D54|341|239|6.35
+E50·E53·E52·E56|323|226|5.63
+E51|301|211|5.63
+S2·S1|714|500|9.05
+#Sepultura 3-3
+B50·B55·B54|385|270|5.18
+B58|321|225|5.18
+C52|329|230|3.53
+C53|312|218|3.53
+C55|274|192|3.53
+D51|331|232|3.17
+D52·D54|240|168|3.17
+E50·E52·E53·E56|229|160|2.81
+E51|210|147|2.81
+S2·S1|500|350|6.86
+#Familia unida 6-8 (1 cin)
+C54|577|404|7.06
+D54|444|295|6.35
+D51|526|381|6.35
+E54·E55|413|290|5.63
+#Familia unida 3-4 (1 cin)
+C54|397|278|3.53
+D54|296|208|3.17
+D51|372|273|3.17
+E52|270|201|2.81
+E54·E55|274|193|2.81
+#Descanso de ceniza · Jardín Cin.
+JS1 (S1) (4 anf + 4 cin)|356|295|1.00
+JS2 (S2) (4 anf + 4 cin)|489|376|1.27
+JS2B (8 anf + 5 cin)|797|613|2.54
+JE1 (2 anf + 2 cin)|211|148|1.26
+JE8 (8 anf + 5 cin)|614|430|2.52
+#Descanso de ceniza · Jardín de flores
+RE1 (4 anf + 2 cin)|204|170|0
+RE2 (4 anf + 4 cin)|350|235|0
+#Descanso de ceniza · Memorial
+MR2 (2 anf + 2 cin)|180|157|0
+MR3 (3 anf + 3 cin)|223|190|0
+#Descanso de ceniza · Col. del Recuerdo
+CR4 (6 anf + 6 cin)|598|418|0
+CR5 (6 anf + 6 cin)|0|418|0`,
+pph:`#Sepultura 3 para 3
+C12|203|145|2.65
+#Sepultura 4 para 4
+C10|168|0|2.65
+S15·S17·S18·S19·S20·S21·S22·S23·S24·S25·S27|229|160|2.65
+D01·D05·D06·D07·D10·D11·D13·D14·D15|218|152|2.65
+B01·B04·B07|218|152|2.65
+C01·C03·C04·C05·C09·C11|218|152|2.65
+#Sepultura 4 para 7
+S02·S03·S36|250|175|2.65
+L20·L22·L26·L27·L28·L29·L30·L31|250|175|3.33
+#Sepultura 6 para 12
+S46|402|277|5.29
+S15|421|290|5.28
+D17|522|360|3.93
+#Sepultura 8 para 14
+B03·B06|588|400|4.85
+#Sepultura 8 para 20
+P20·P22|696|471|7.45
+F02·F04·F07·F23·F24·F26·F27|1857|1300|14.23
+F20·F21·F42|1857|1300|14.23
+#Familia unida 8 para 20 + 3 cin
+F30·F31|2039|1459|16.81
+#Familia unida 4 para 5
+C07·C08·S38|259|193|3.07
+#Familia unida 4 para 8
+D08·D16|291|216|3.07
+B05·B08|291|216|3.07
+#Descanso de ceniza · Jardín Cinerario
+JS18(2) redonda (4 cap, 2 cin)|201|165|1.51
+J07·JL07 (7 cap, 3 cin)|345|244|2.52
+JL02 (4 cap, 2 cin)|216|175|1.05
+JF01 (8 cap, 5 crem)|780|613|3.50
+#Descanso de ceniza · Columbario del Recuerdo
+CR1 (6 cap, 2 crem)|302|212|0
+CR7·CR8 (6 cap, 6 crem)|520|364|0
+#Descanso de ceniza · Columbario Circ.
+CS12·CS13·CS14 (2 cap, 1 cin)|162|151|0
+CL11·CL15·CL16 (2 cap, 2 cin)|195|184|0
+CL12·CL13·CL14 (2 cap, 2 cin)|200|189|0
+#Descanso de ceniza · Memorial del Recuerdo
+ML02·ML04 (2 cap, 2 crem)|180|157|0
+ML03 (3 cap, 3 crem)|223|191|0
+#Descanso de ceniza · Jardín de flores
+RD1 (4 cap, 2 crem)|198|148|0
+RD04·RD05 (4 cap, 4 crem)|390|262|0`,
+pco:`#Sepultura familiar 8 para 20
+A07|745|536|9.91
+#Jardín familiar 8 para 20
+F07|1456|1166|15.54
+F12|1646|1316|15.54
+F14·F15|1500|1200|15.54
+F22|1880|1500|15.54
+F23 (F22)|2625|2100|15.54
+F25·F36·F40|1375|1100|15.54
+#Mausoleo 8 para 20
+B14|748|539|9.05
+B15|633|510|9.05
+#Sepultura 4 para 7
+B12 (Prime)|306|221|2.90
+B12|278|201|2.90
+B11|324|233|2.90
+B15 (Prime)|306|221|2.90
+B15|278|201|2.90
+B22|311|249|2.90
+C21 (Prime)|284|205|2.90
+C23 (Prime)|268|195|2.90
+C24 (Prime)|284|205|2.90
+C25 (Prime)|282|204|2.90
+#Sepultura 4 para 4
+C20·C23 (Prime)|261|189|2.90
+C21·C24 (Prime)|209|167|2.90
+#Sepultura 3 para 3
+B40|235|188|2.90
+C40|188|150|2.90
+#Sepultura 6 para 6
+C40|281|225|5.81
+#Familia unida 4 para 8
+B10 (Prime)|387|275|2.90
+B10|353|251|2.90
+B14 (Prime)|387|275|2.90
+B14|353|251|2.90
+C22 (Prime)|296|238|2.90
+C36 (Prime)|315|241|2.90
+C36|287|220|2.90
+#Familia unida 4 para 5
+C36 (Prime)|295|210|2.90
+B14 (Prime)|289|233|2.90
+B14|264|213|2.90
+#Familia unida 3 para 4
+C40|229|191|2.90
+#Familia unida 3 para 5
+C41 (Prime)|275|226|2.90
+#Descanso de ceniza · Jardín Cinerario
+JC01 (4 para 4)|188|152|0
+#Descanso de ceniza · Jardín Cinerario Familiar
+JCF8 (8 para 8)|495|415|2.76
+#Descanso de ceniza · Columbario Circular
+CC44 (4 para 4)|200|189|0
+#Descanso de ceniza · Memoriales
+MC03 (3 para 3)|223|191|0
+MC02 (2 para 2)|180|157|0
+#Descanso de ceniza · Jardín de flores
+RD7 (4 ánforas)|250|235|0
+RD5 (3 ánforas)|209|201|0`};
+const P={},CE=/ceniza|cinerario|columbario|flores|memorial/i;
+for(const k in D){let d='';P[k]=[];D[k].split('\n').forEach(l=>{if(l[0]==='#')d=l.slice(1);else{const a=l.split('|');P[k].push({s:a[0],d,p:[+a[1],+a[2]],ma:+a[3]})}})}
+const nz=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const m=c.match(/^([A-Z]+)0*(\d+)([A-Z]*)$/);return m?m[1]+m[2]+m[3]:c};
+const IDX=[];
+for(const k in P)P[k].forEach(x=>{const cs=[],ws=[];x.s.split('·').forEach(t=>{t=t.trim();if(/^Sectores /.test(t))ws.push(t.split(' ')[1][0]);else{const m=t.match(/^[A-Z]+\d+[A-Z]*/);if(m)cs.push(nz(m[0]))}});IDX.push({k,x,cs,ws})});
+function findSec(q){
+  const n=nz(q);if(n.length<2)return[];
+  let r=IDX.filter(e=>e.cs.includes(n));
+  const have=new Set(r.map(e=>e.k+'|'+e.x.d)),m=n.match(/^[A-Z]+/);
+  if(m)r=r.concat(IDX.filter(e=>!have.has(e.k+'|'+e.x.d)&&e.ws.includes(m[0])));
+  if(!r.length)r=IDX.filter(e=>e.cs.some(c=>c.startsWith(n))).slice(0,12);
+  return r;
+}
+const FT=[10043923,5032966,3362658,2527512,2026431,1692382,1453780,1274833,1135655,1024317,933224,857316,793089,738039,690332,648590,611761,579025,549737,523380,499534,477857,458067,439928,423240,407838,393578,380337,368011,356508,345747,335661,326186,317270,308864,300926,293418,286306,279560,273152,267057,261253,255720,250439,245393,240567,235948,231522,227277,223202,219288,215525,211904,208419,205060,201822,198699,195683,192771,189955,187233,184599,182049,179580,177187,174867,172616,170432,168312,166253,164253,162308,160418,158578,156789,155046,153350,151697,150086,148517,146986,145493,144036,142615,141227,139872,138549,137256,135992,134757,133549,132368,131212,130082,128975,127892,126832,125794,124777,123780,122804,121847,120909,119989,119087,118203,117335,116483,115648,114828,114023,113233,112457,111695,110946,110211,109488,108778,108080,107394].map(x=>x/1e7);
+
+const $=id=>document.getElementById(id);
+const W=t=>String(t).replace(/·/g,'·\u200b');
+const fm=(x,d=2)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const U=x=>fm(x)+' UF', C=x=>'$'+fm(Math.round(x),0);
+function pn(v){v=(v||'').replace(/[\s$]/g,'');if(!v)return NaN;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)}
+
+/* UF por fecha: valores oficiales del día 9 de cada mes; los días intermedios se calculan con la fórmula de reajuste */
+const TZ='America/Santiago';
+const dn=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
+const today=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const AN={"2026-09-09":40885.63,"2026-10-09":41130.94,"2026-11-09":41295.46,"2026-12-09":41501.94,"2027-01-09":41750.95};
+const AK=Object.keys(AN),AF=AK[0],AL=AK[AK.length-1];
+function ufAt(s){for(let i=0;i<AK.length-1;i++){const a=AK[i],b=AK[i+1];if(s>=a&&s<=b)return Math.round(AN[a]*Math.pow(AN[b]/AN[a],(dn(s)-dn(a))/(dn(b)-dn(a)))*100)/100}return null}
+let ufd=AN[AL];
+const uf=()=>{const v=pn($('ufv').value);return v>0?v:ufd};
+const fd=s=>s.split('-').reverse().join('-');
+function setDate(){
+  const s=$('ud').value||today;let v=ufAt(s),n='';
+  if(v==null){
+    if(s>AL){v=AN[AL];n='Sin dato posterior al '+fd(AL)+': se usa ese valor. Puedes escribir la UF a mano.'}
+    else{v=ufd;n='Sin dato antes del '+fd(AF)+'. Escribe la UF de esa fecha a mano.'}
+  }
+  ufd=v;$('ufv').value=fm(v);$('usrc').textContent=n||'UF oficial del '+fd(s)+' (editable)';
+  syncC();calc();
+}
+$('ud').value=today;$('ud').max=today;$('ud').min=AF;
+
+/* estado */
+let LP=null,PIA=null,AG=false;
+function syncPie(){const v=pn($('pi').value);document.querySelector('[data-c=pi]').value=isNaN(v)?'':fm(Math.round(v*uf()),0)}
+let GR={ce:[],se:[],fu:[]},GO={ce:false,se:false,fu:false},GOsig='';
+let sel=0,pick=null,pickSig='',lastCand=[],lastSig='',MC=[],BO=[];
+const big=p=>p==='pav1';
+function bestFor(k,va,vh,pa,fall){
+  const base=pa===k?vh:va;
+  if(isNaN(base))return{k,na:pa===k?'el valor hoy':'el contrato anterior'};
+  const t=base+(fall?(big(k)?300:200):(big(k)?200:150)),mods=fall?[0]:[0,1],M=['NI','VT'],c=[];
+  P[k].forEach(x=>mods.forEach(m=>{if(x.p[m]>0&&x.p[m]>=t-1e-9)c.push({s:x.s,d:x.d,pr:x.p[m],m:M[m],ma:x.ma,k})}));
+  c.sort((a,b)=>a.pr-b.pr||a.m.localeCompare(b.m));
+  return{k,t,it:c.find(x=>CE.test(x.d))||c[0]||null};
+}
+let boOpen=false,VCF=()=>'';
+function PM(){const ct12=$('fp').value==='ct',n=ct12?12:Math.round(pn($('nc').value)),ok=n>=1&&n<=120;let d=pn($('dsc').value);d=isNaN(d)?0:Math.min(100,Math.max(0,d));return{ct12,n,ok,f:ok&&!ct12?FT[n-1]:NaN,d}}
+const dOf=(pr,d)=>Math.round(pr*d)/100;
+const cuotaOf=(sa,m)=>m.ct12?sa/12:(m.ok?sa*m.f:NaN);
+function vcLine(x,cl,pi,fav,U_){const m=PM();if(!m.ok)return'';const s0=x.pr-dOf(x.pr,m.d)-fav-pi;return'<br><span class="vcl">Valor cuota ('+m.n+' cuotas'+(m.ct12?' contado':'')+'): '+(s0<0?'—':(()=>{const v=Math.round(cuotaOf(s0,m)*100)/100;return fm(v,2)+' UF ('+C(v*U_)+')'})())+'</span>'}
+function renderBO(va,vh,pa,fall,prod,pnw,U_,cl,pi,pl){
+  const R=['pav1','pav2','pph','pco'].map(k=>bestFor(k,va,vh,pa,fall));
+  const m=PM(),n=m.n,okN=m.ok;
+  R.forEach(r=>{if(!r.it)return;const x=r.it,fav=cl+(pa===r.k&&!isNaN(pl)?pl:0),s0=x.pr-dOf(x.pr,m.d)-fav-pi;x.neg=s0<0;x.sa=Math.max(0,s0);x.vc=okN?Math.round(cuotaOf(x.sa,m)*100)/100:NaN});
+  const ok=R.filter(r=>r.it);
+  let g=null;
+  if(ok.length){
+    const pool=ok.some(r=>CE.test(r.it.d))?ok.filter(r=>CE.test(r.it.d)):ok;
+    g=pool.slice().sort((a,b)=>(a.it.sa-b.it.sa)||(a.it.pr-b.it.pr)||(a.it.pr-a.t)-(b.it.pr-b.t))[0];
+  }
+  BO=R;
+  const row=(r,tg)=>{
+    if(r.na)return'<div class="alt na"><b>'+r.k+'</b> · ingresa '+r.na+'</div>';
+    if(!r.it)return'<div class="alt na"><b>'+r.k+'</b> · sin productos sobre '+U(r.t)+'</div>';
+    const x=r.it,on=prod&&pnw===r.k&&prod.s===x.s&&prod.d===x.d&&prod.m===x.m&&prod.pr===x.pr;
+    const body=(r===g?'<span class="best">★ Más óptima · cuota más baja</span><br>':'')+'<b>'+r.k+' · '+U(x.pr)+' · '+x.m+'</b> · '+W(x.s)+' · '+x.d+'<br><span class="mut">Objetivo '+U(r.t)+' · +'+fm(x.pr-r.t)+' UF sobre el objetivo · Mant. anual '+U(x.ma)+' ('+C(x.ma*U_)+')</span>'+(okN?'<br><span class="vcl">Valor cuota ('+n+' cuotas'+(m.ct12?' contado':'')+'): '+(x.neg?'—':fm(x.vc,2)+' UF ('+C(x.vc*U_)+')')+'</span>':'');
+    return'<div class="alt'+(on?' on':'')+(tg?' hasTg':'')+'" data-p="'+r.k+'">'+(tg?'<div class="bt">'+body+'</div>'+tg:body)+'</div>';
+  };
+  if(!g){$('bo').innerHTML=R.map(r=>row(r)).join('');return}
+  const rest=R.filter(r=>r!==g);
+  const tg='<button type="button" class="tg" aria-expanded="'+boOpen+'" aria-label="'+(boOpen?'Ocultar':'Ver')+' las otras '+rest.length+' opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span class="nb">+'+rest.length+'</span></button>';
+  $('bo').innerHTML=row(g,tg)+(boOpen?rest.map(r=>row(r)).join(''):'');
+}
+function calc(){
+  const U_=uf(),va=pn($('va').value),vh=pn($('vh').value),cl=pn($('cl').value)||0,pi=pn($('pi').value)||0;
+  const pa=$('pa').value,pnw=$('pn').value,same=pa===pnw,fall=$('fl').value==='1';
+  const inc=fall?(big(pnw)?300:200):(big(pnw)?200:150);
+  $('rule').textContent=(big(pa)?'Parque grande':'Parque chico')+' → '+(big(pnw)?'parque grande':'parque chico')+(same?' (mismo parque)':'')+': '+(same?'valor hoy':'contrato anterior')+' + '+inc+' UF · '+(fall?'con fallecidos: solo lista NI':'sin fallecidos: lista NI o VT, el más cercano');
+  const pl=(isNaN(vh)||isNaN(va))?NaN:vh-va;
+  $('pl_u').textContent=isNaN(pl)?'—':U(pl);$('pl_c').textContent=isNaN(pl)?'—':C(pl*U_);
+  const favL=cl+(same&&!isNaN(pl)?pl:0);VCF=x=>vcLine(x,cl,pi,favL,U_);
+  let prod=null,alts=[];lastCand=[];lastSig='';
+  const base=same?vh:va;
+  if(!isNaN(base)){
+    const t=base+inc,mods=fall?[0]:[0,1],M=['NI','VT'],cand=[];
+    P[pnw].forEach(x=>mods.forEach(m=>{if(x.p[m]>0&&x.p[m]>=t-1e-9)cand.push({s:x.s,d:x.d,pr:x.p[m],m:M[m],ma:x.ma})}));
+    cand.sort((a,b)=>a.pr-b.pr||a.m.localeCompare(b.m));
+    lastCand=cand;lastSig=pnw+'|'+fall+'|'+t;
+    const ce=cand.filter(x=>CE.test(x.d)),rs=cand.filter(x=>!CE.test(x.d)),fu=rs.filter(x=>/familia unida/i.test(x.d)),se=rs.filter(x=>!/familia unida/i.test(x.d));
+    const K=x=>x.s+'|'+x.d+'|'+x.m+'|'+x.pr;
+    GR={ce,se,fu};
+    if(pickSig!==lastSig)pick=null;
+    if(GOsig!==lastSig){GOsig=lastSig;GO={ce:false,se:false,fu:false}}
+    const pk=pick&&cand.find(x=>K(x)===K(pick));
+    prod=pk||ce[0]||rs[0]||null;
+    if(prod){$('prod').innerHTML='<span class="big">'+U(prod.pr)+' \u00b7 '+prod.m+'</span><br><span style="font-size:14px;font-weight:500">'+pnw+' \u00b7 sector '+W(prod.s)+' \u00b7 '+prod.d+'<br>Modalidad '+prod.m+' \u00b7 Objetivo: '+U(t)+'<br>Mantención anual: '+U(prod.ma)+' ('+C(prod.ma*U_)+')</span>'}
+    else $('prod').innerHTML='<span class="er">No hay productos sobre '+U(t)+' en '+pnw+'</span>';
+    const NM={ce:'Descansos de cenizas',se:'Sepulturas',fu:'Familia unida'};
+    $('alts').innerHTML=['ce','se','fu'].map(g=>{
+      const arr=GR[g];if(!arr.length)return'';const rest=arr.length-1;
+      const item=(x,i,tg)=>{const body='<b>'+U(x.pr)+' \u00b7 '+x.m+'</b> \u00b7 '+W(x.s)+' \u00b7 '+x.d+' \u00b7 Mant. anual '+U(x.ma)+(i===0?'<br><span class="mut">La más cercana al objetivo \u00b7 +'+fm(x.pr-t)+' UF</span>':'')+VCF(x);
+        return'<div class="alt'+(prod&&K(x)===K(prod)?' on':'')+(tg?' hasTg':'')+'" data-g="'+g+'" data-i="'+i+'">'+(tg?'<div class="bt">'+body+'</div>'+tg:body)+'</div>'};
+      const tg=rest?'<button type="button" class="tg" data-t="'+g+'" aria-haspopup="dialog" aria-label="Ver las '+arr.length+' opciones de '+NM[g].toLowerCase()+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="nb">+'+rest+'</span></button>':'';
+      return'<div class="lb" style="margin-top:10px">'+NM[g]+'</div>'+item(arr[0],0,tg);
+    }).join('');
+  }else{$('prod').textContent=same?'Ingresa el valor hoy':'Ingresa el contrato anterior';$('alts').innerHTML=''}
+  LP=prod;
+  CKP=prod?{pk:pnw,s:W(prod.s),d:prod.d,m:prod.m}:null;
+  $('all').disabled=!lastCand.length;
+  renderBO(va,vh,pa,fall,prod,pnw,U_,cl,pi,pl);
+  const pc=prod?prod.pr:NaN;
+  const m=PM(),n=m.n,okN=m.ok,f=m.f;
+  $('fa').textContent=m.ct12?'No aplica (sin interés)':okN?f.toFixed(7).replace('.',','):'1 a 120';
+  const hasP=!isNaN(pc),fav=cl+(same&&!isNaN(pl)?pl:0),dsc=hasP?dOf(pc,m.d):NaN,ctr=hasP?pc-dsc:NaN,sa0=hasP?ctr-fav-pi:NaN,neg=sa0<0,sa=neg?NaN:sa0;
+  const q=(k,v)=>{if(isNaN(v)){$(k+'_u').textContent='—';$(k+'_c').textContent='—';return}const r=Math.round(v*100)/100;$(k+'_u').textContent=fm(r,2)+' UF';$(k+'_c').textContent=C(r*U_)};
+  const pz=(hasP&&!isNaN(va))?ctr-va:NaN;
+  $('pz_u').textContent=isNaN(pz)?'—':U(pz);$('pz_c').textContent=isNaN(pz)?'—':C(pz*U_);
+  const minPie=(hasP&&!isNaN(pz)&&pz>300)?Math.ceil(pc*0.033*100-1e-9)/100:NaN,need=!isNaN(minPie),cur=$('pi').value;
+  if(!AG){
+    if(need&&(cur===''||cur===PIA)&&cur!==fm(minPie)){AG=true;$('pi').value=fm(minPie);PIA=$('pi').value;syncPie();try{calc()}finally{AG=false}return}
+    if(!need&&PIA!==null&&cur===PIA){AG=true;$('pi').value='';PIA=null;syncPie();try{calc()}finally{AG=false}return}
+  }
+  const pzBad=need&&pi<minPie-1e-9;
+  $('pi').classList.toggle('bad',pzBad);document.querySelector('[data-c=pi]').classList.toggle('bad',pzBad);
+  $('pzw').hidden=!pzBad;$('pzw').textContent=pzBad?'El valor pizarra supera 300 UF ('+U(pz)+'): el pie debe ser al menos el 3,3% del producto nuevo ('+U(minPie)+').':'';
+  q('q_pr',pc);q('q_ds',dsc);q('q_ct',ctr);$('q_dsr').hidden=$('q_ctr').hidden=!(hasP&&m.d>0);$('q_ds_l').textContent='Descuento ('+fm(m.d,m.d%1?2:0)+'%)';q('q_fv',hasP?fav:NaN);q('q_pi',hasP?pi:NaN);q('sa',sa);
+  $('q_fv_n').textContent=hasP?(same?'Cláusula + plusvalía':'Solo cláusula (sin plusvalía)'):'';
+  $('qw').hidden=!neg;$('qw').textContent=neg?'El saldo a favor y el pie superan el valor del contrato. Revisa la cláusula y el pie.':'';
+  const vc=(isNaN(sa)||!okN)?NaN:cuotaOf(sa,m);
+  q('vc',vc);$('vc_l').textContent='Valor cuota'+(m.ct12?' (12 cuotas contado)':okN?' ('+n+' cuotas)':'');$('q_ta').textContent=m.ct12?'0% · sin interés':'5,40%';
+  const mt=(prod&&prod.ma>0)?prod.ma:NaN;
+  $('q_mt').hidden=isNaN(mt);q('q_mt',mt);
+  ckSync();
+}
+const NMG={ce:'descansos de cenizas',se:'sepulturas',fu:'familia unida'};
+function openG(g){
+  const arr=GR[g],kk=x=>x.s+'|'+x.d+'|'+x.m+'|'+x.pr,tt=+lastSig.split('|')[2];
+  $('ovt').textContent='Opciones de '+NMG[g]+' ('+arr.length+')';
+  $('ovl').innerHTML=arr.map((x,i)=>'<div class="alt'+(LP&&kk(x)===kk(LP)?' on':'')+'" data-g="'+g+'" data-i="'+i+'"><b>'+U(x.pr)+' \u00b7 '+x.m+'</b> \u00b7 '+W(x.s)+' \u00b7 '+x.d+' \u00b7 Mant. anual '+U(x.ma)+(i===0?'<br><span class="mut">La más cercana al objetivo \u00b7 +'+fm(x.pr-tt)+' UF</span>':'')+VCF(x)+'</div>').join('');
+  $('ov').hidden=false;
+  const on=$('ovl').querySelector('.on');if(on)on.scrollIntoView({block:'center'});
+}
+function openAll(){
+  const c1=lastCand.filter(x=>CE.test(x.d)),c2=lastCand.filter(x=>!CE.test(x.d));
+  const R=(arr,g)=>arr.map((x,i)=>'<div class="alt" data-g="'+g+'" data-i="'+i+'"><b>'+U(x.pr)+' · '+x.m+'</b> · '+W(x.s)+' · '+x.d+' · Mant. anual '+U(x.ma)+VCF(x)+'</div>').join('')||'<div class="mut" style="padding:8px">Sin opciones sobre el objetivo.</div>';
+  MC=[null,c1,c2];
+  $('s1').textContent='Cambio a cremación ('+c1.length+')';$('l1').innerHTML=R(c1,1);
+  $('s2').textContent='Cambio a sepultura ('+c2.length+')';$('l2').innerHTML=R(c2,2);
+  $('ov').hidden=false;
+}
+function syncC(){document.querySelectorAll('[data-k]').forEach(e=>{const v=pn(e.value),c=document.querySelector('[data-c="'+e.dataset.k+'"]');c.value=isNaN(v)?'':fm(Math.round(v*uf()),0)})}
+document.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{sel=0;const v=pn(e.value);document.querySelector('[data-c="'+e.dataset.k+'"]').value=isNaN(v)?'':fm(Math.round(v*uf()),0);calc()}));
+document.querySelectorAll('[data-c]').forEach(e=>e.addEventListener('input',()=>{sel=0;const v=pn(e.value),u=document.getElementById(e.dataset.c);u.value=isNaN(v)?'':fm(v/uf());calc()}));
+$('ufv').addEventListener('input',()=>{syncC();calc()});
+['pa','pn','fl','nc'].forEach(i=>$(i).addEventListener('input',()=>{sel=0;calc()}));
+$('dsc').addEventListener('input',calc);
+let nPrev='120';
+$('fp').addEventListener('change',()=>{const ct=$('fp').value==='ct',nc=$('nc');if(ct){nPrev=nc.value||'120';nc.value='12'}else nc.value=nPrev;nc.disabled=ct;calc()});
+$('alts').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){openG(t.dataset.t);return}const a=e.target.closest('.alt');if(a){pick=GR[a.dataset.g][+a.dataset.i];pickSig=lastSig;calc()}});
+$('bo').addEventListener('click',e=>{
+  if(e.target.closest('.tg')){boOpen=!boOpen;calc();return}
+  const a=e.target.closest('.alt[data-p]');if(!a)return;
+  const r=BO.find(b=>b.k===a.dataset.p);if(!r||!r.it)return;
+  $('pn').value=r.k;sel=0;pick=null;calc();
+  pick=r.it;pickSig=lastSig;calc();
+});
+$('ud').addEventListener('input',setDate);
+$('hoy').addEventListener('click',()=>{$('ud').value=today;setDate()});
+let SR=[];
+const KO=['pav1','pav2','pph','pco'];
+function secRows(q){
+  const n=nz(q);if(n.length<2)return[];
+  const ex=[],px=[],ws=[],seen=new Set(),got=new Set();
+  const cd=v=>{const m=v.match(/^[A-Z]+\d+[A-Z]*/);return m?m[0]:''};
+  IDX.forEach(e=>{
+    e.x.s.split('·').map(v=>v.trim()).forEach(t=>{
+      const c=cd(t),z=nz(c);
+      if(!c||!z.startsWith(n))return;
+      const key=e.k+'|'+e.x.d+'|'+e.x.s+'|'+c;if(seen.has(key))return;seen.add(key);
+      got.add(e.k+'|'+e.x.d);
+      (z===n?ex:px).push({k:e.k,x:e.x,code:c,z});
+    });
+  });
+  const L=(n.match(/^[A-Z]+/)||[''])[0];
+  IDX.forEach(e=>{
+    if(L&&e.ws.includes(L)&&!got.has(e.k+'|'+e.x.d))ws.push({k:e.k,x:e.x,code:'Sectores '+L,z:'',g:1});
+  });
+  const nk=r=>{const m=r.z.match(/^([A-Z]+)(\d+)([A-Z]*)$/);return m?[m[1],+m[2],m[3]]:['',0,''] };
+  const cmp=(a,b)=>{const x=nk(a),y=nk(b);return x[0].localeCompare(y[0])||x[1]-y[1]||x[2].localeCompare(y[2])||KO.indexOf(a.k)-KO.indexOf(b.k)||a.x.p[0]-b.x.p[0]};
+  ex.sort(cmp);px.sort(cmp);ws.sort((a,b)=>KO.indexOf(a.k)-KO.indexOf(b.k));
+  return ex.concat(px,ws);
+}
+function scList(){
+  const all=secRows($('sc').value);SR=all.slice(0,40);
+  $('scs').textContent=($('sc').value&&!all.length&&nz($('sc').value).length>=2)?'Sin resultados para ese sector en las listas.':(all.length>40?'Hay '+all.length+' coincidencias: sigue escribiendo para acotar.':'');
+  $('scl').innerHTML=SR.map((e,i)=>{const par=(e.x.s.match(/\(([^)]*)\)\s*$/)||[])[1];return '<div class="alt" data-i="'+i+'"><b>'+e.k+'</b> · <b>'+e.code+'</b> · '+e.x.d+(par?' · '+par:'')+' · <b>'+U(e.x.p[0])+' NI</b></div>'}).join('');
+}
+$('sc').addEventListener('input',scList);
+$('scl').addEventListener('click',e=>{
+  const a=e.target.closest('.alt');if(!a)return;
+  const r=SR[+a.dataset.i];
+  $('pa').value=r.k;$('vh').value=fm(r.x.p[0]);$('scl').innerHTML='';
+  if(!r.g)$('sc').value=r.code;
+  $('scs').textContent='Seleccionado: '+r.k+' · '+r.code+' · '+r.x.d+' · '+U(r.x.p[0])+' NI. Valor hoy y parque actual completados.';
+  ['vh','pa'].forEach(i=>$(i).dispatchEvent(new Event('input')));
+});
+$('all').addEventListener('click',openAll);
+$('cx').addEventListener('click',()=>{$('ov').hidden=true});
+$('ov').addEventListener('click',e=>{
+  if(e.target===$('ov')){$('ov').hidden=true;return}
+  const a=e.target.closest('.alt');
+  if(a){pick=GR[a.dataset.g][+a.dataset.i];pickSig=lastSig;$('ov').hidden=true;calc()}
+});
+setDate();
+
+/* ---- puente con la app Cotiza Kaibil: la fecha y la UF las manda la barra superior ---- */
+var CKP;
+const CKN={pav1:'Américo Vespucio',pav2:'Santa Clara',pco:'Cordillera',pph:'Padre Hurtado'},ckN=c=>CKN[c]||c||'';
+function ckT(el){return el?el.textContent.replace(/\u200b/g,'').trim():''}
+function ckRows(){
+  const R=[],S=[['q_pr'],['q_ds'],['q_ct'],['q_fv'],['q_pi'],['sa'],['tasa',0,'q_ta'],['vc','hl'],['q_mt']];
+  S.forEach(([id,fl,ta])=>{
+    if(id==='tasa'){const e=$(ta);if(!e)return;const row=e.closest('.rw'),b=row.querySelector('b');R.push({l:ckT(b.childNodes[0]),t:ckT(e)});return}
+    const u=$(id+'_u'),c=$(id+'_c');if(!u||!c||ckT(u)==='—')return;
+    const row=u.closest('.rw');if(row.hidden)return;
+    const uu=ckT(u).replace(/\s*UF$/,'');
+    if(fl==='z'&&/^0,00$/.test(uu))return;
+    const b=row.querySelector('b'),sm=b.querySelector('small'),r={l:ckT(b.childNodes[0]),u:uu,c:ckT(c)};
+    if(sm&&ckT(sm))r.n=ckT(sm);
+    if(fl==='hl')r.hl=1;
+    R.push(r);
+  });
+  return R;
+}
+function ckSync(){const b=$('ckq');if(b)b.disabled=!ckRows().some(r=>r.hl)}
+(function(){
+  const post=m=>{try{parent.postMessage(m,'*')}catch(e){}};
+  addEventListener('message',e=>{
+    if(e.source!==parent)return;const d=e.data;if(!d||d.type!=='ck-uf')return;
+    if(d.date&&$('ud').value!==d.date){$('ud').value=d.date;setDate()}
+    if(d.value>0&&Math.abs(uf()-d.value)>0.004){$('ufv').value=fm(d.value);$('ufv').dispatchEvent(new Event('input'))}
+  });
+  $('ckq').addEventListener('click',()=>{
+    const rows=ckRows();if(!rows.some(r=>r.hl))return;
+    const m=(()=>{const p=CKP||{},s=ckT({textContent:p.s||''}),fl=ckT($('fl').selectedOptions[0]);
+      return{prod:[ckN(p.pk),s,p.d,p.m].filter(Boolean).join(' · '),title:p.d||'',sub:'Sector '+s+' · Parque '+ckN(p.pk),
+      feat:[['Producto',p.d||''],['Sector',s],['Parque',ckN(p.pk)],['Modalidad',p.m||''],['Tipo de necesidad',fl]]}})();
+    post({type:'ck-quote',name:'CMV',prod:m.prod,title:m.title,sub:m.sub,feat:m.feat,rows});
+  });
+  ckSync();post({type:'ck-ready'});
+})();
+</script>
+</body>
+</html>
